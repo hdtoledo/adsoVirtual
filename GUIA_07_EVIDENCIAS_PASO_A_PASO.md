@@ -79,10 +79,31 @@ Material de formación: *Aplicación del paradigma orientado a objetos en el len
 - **Entrega:** documento informe técnico, extensión libre, formato PDF. Espacio en Zajuna: *Definir estándares de codificación, de acuerdo con la plataforma de desarrollo elegida. GA7-220501096-AA1-EV02.*
 
 ### 3. `GA7-220501096-AA1-EV03` · Identifica herramientas de versionamiento
-Documento con tablas de diferencias y características entre Git local y Git remoto, y una tabla con la descripción de sus comandos básicos. Debe tener portada, introducción y objetivo. Se entrega en PDF.
+- **Diapositivas:** [guias/guia-07/proyeccion-evidencia-03.html](guias/guia-07/proyeccion-evidencia-03.html) (18 slides, caso AromaSur Café S.A.S., con simulador interactivo local ↔ remoto y explorador filtrable de comandos).
+- **Descripción oficial:**
+  > *"Tomando como referencia el componente formativo Integración continua, realice una tabla con las diferencias entre el sistema de control de versionamiento Git local y Git remoto. El documento debe tener como mínimo una portada, introducción, objetivo, tablas con diferencias y características y comandos de Git local y Git remoto. Realice una tabla con la descripción de los comandos básicos de Git remoto y Git local."*
+- **Criterio:** selecciona y configura herramientas de versionamiento para el control de cambios en el código. **Instrumento:** `IE-GA7-220501096-AA1-EV03`.
+- **Paso a paso:**
+  1. Estudiar el componente formativo *Integración continua* y diferenciar las tres zonas de Git local (Working Directory, Staging y `.git/`) frente al servidor remoto (GitHub/GitLab).
+  2. Construir la tabla comparativa de diferencias entre Git local y Git remoto (ubicación, conexión, velocidad, colaboración, seguridad, respaldo, CI/CD y comandos) y listar las características propias de cada entorno.
+  3. Construir la tabla de comandos básicos de Git local (`config`, `init`, `status`, `add`, `commit`, `log`, `diff`, `branch`/`switch`, `merge`/`restore`) y Git remoto (`clone`, `remote`, `fetch`, `pull`, `push`) con ámbito, descripción y ejemplo práctico en el proyecto.
+  4. Explicar la diferencia entre `git fetch` y `git pull`, los errores frecuentes entre local y remoto y la relación con Integración Continua.
+  5. Redactar el informe con portada, introducción, objetivo, tablas, conclusiones y referencias, y exportarlo a **PDF**.
+- **Entrega:** documento informe técnico, extensión libre, formato PDF. Espacio en Zajuna: *Identifica herramientas de versionamiento. GA7-220501096-AA1-EV03.*
 
 ### 4. `GA7-220501096-AA1-EV04` · Instalación y configuración de herramienta de versionamiento (local/web)
-Paso a paso con pantallazos de la instalación y configuración de las herramientas de versionamiento, local y remota. Debe tener portada, introducción y objetivo. Se entrega en PDF.
+- **Diapositivas:** [guias/guia-07/proyeccion-evidencia-04.html](guias/guia-07/proyeccion-evidencia-04.html) (20 slides, paso a paso en Windows/PowerShell, con asistente interactivo de Git for Windows y generador interactivo de comandos `git config` y SSH/HTTPS).
+- **Descripción oficial:**
+  > *"Tomando como referencia el componente formativo Integración continua, realice la instalación y configuración de las herramientas de control de versionamiento tanto local como remoto. Se deben seguir las normas básicas de presentación de un documento escrito, es decir, el documento debe tener como mínimo una portada, introducción, objetivo, paso a paso con pantallazos de la instalación de las herramientas de control de versionamiento, tanto local como remota."*
+- **Criterio:** selecciona y configura herramientas de versionamiento para el control de cambios en el código. **Instrumento:** `IE-GA7-220501096-AA1-EV04`.
+- **Paso a paso:**
+  1. Descargar **Git for Windows** desde `https://git-scm.com/downloads/win` (o `winget install --id Git.Git -e --source winget`) y completar el asistente configurando VS Code como editor, rama inicial `main`, PATH recomendado, saltos de línea recomendados en Windows y **Git Credential Manager**.
+  2. Verificar la instalación en una terminal nueva de PowerShell (`git --version`, `where.exe git`) y configurar identidad y preferencias globales (`user.name`, `user.email`, `init.defaultBranch main`, `core.editor "code --wait"`, `core.autocrlf true`, `pull.rebase false`), comprobando con `git config --list --show-origin`.
+  3. Crear un repositorio local de prueba (`prueba-aromasur`) con `README.md` y confirmar el primer commit en la rama `main`.
+  4. Crear o verificar la cuenta en **GitHub** (con **2FA** activo) y configurar autenticación segura por **HTTPS + Git Credential Manager** o **llave SSH Ed25519** (`ssh -T git@github.com`).
+  5. Crear el repositorio remoto vacío, enlazarlo con `git remote add origin`, ejecutar `git push -u origin main` y verificar el commit publicado en GitHub y la integración con Visual Studio Code (`Ctrl + Shift + G`).
+  6. Documentar los pasos con pantallazos propios, nítidos y sin secretos expuestos (nunca llaves privadas, tokens ni códigos 2FA), añadir portada, introducción, objetivo y conclusiones, y exportar a **PDF**.
+- **Entrega:** documento instalación, extensión libre, formato PDF. Espacio en Zajuna: *Instalación y configuración de herramienta de versionamiento (local/web). GA7-220501096-AA1-EV04.*
 
 ### 5. `GA7-220501096-AA1-EV05` · Herramientas de versionamiento (GIT) instalada y configurada
 Video MP4 en el que se ejecuta y se explica este ejercicio:

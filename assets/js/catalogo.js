@@ -886,22 +886,29 @@ window.ADSO_CATALOGO = {
       title: "Identifica herramientas de versionamiento",
       format: "PDF (informe técnico)",
       instrument: "IE-GA7-220501096-AA1-EV03",
-      summary: "Documento con tablas que comparan Git local y Git remoto: diferencias, características y descripción de sus comandos básicos.",
+      summary: "Informe técnico basado en el componente formativo Integración continua: tabla de diferencias y características entre Git local y Git remoto, más tabla descriptiva de sus comandos básicos aplicados al proyecto AromaSur.",
       steps: [
-        "Estudiar el componente formativo Integración continua.",
-        "Construir la tabla de diferencias y características entre Git local y Git remoto.",
-        "Construir la tabla de comandos básicos de Git local y remoto con su descripción.",
-        "Redactar el documento con portada, introducción y objetivo y exportarlo a PDF."
+        "Estudiar el componente formativo Integración continua y diferenciar el rol de Git local (.git) frente al repositorio remoto (GitHub/GitLab).",
+        "Construir la tabla comparativa de diferencias entre Git local y Git remoto (ubicación, conexión, velocidad, colaboración, seguridad, respaldo, CI/CD y comandos) junto con las características propias de cada entorno.",
+        "Construir la tabla de comandos básicos clasificando los de Git local (config, init, status, add, commit, log, diff, branch/switch, merge/restore) y Git remoto (clone, remote, fetch, pull, push) con descripción y ejemplo real.",
+        "Explicar la diferencia práctica entre git fetch y git pull, y cómo el versionamiento habilita la Integración Continua.",
+        "Redactar el informe con portada, introducción, objetivo, tablas, conclusiones y referencias, y exportarlo a PDF."
       ],
       criteria: "Selecciona y configura herramientas de versionamiento para el control de cambios en el código.",
       checklist: [
         "Archivo PDF con portada, introducción y objetivo.",
-        "Tabla de diferencias y características de Git local y remoto.",
-        "Tabla de comandos básicos con su descripción.",
+        "Tabla de diferencias y características entre Git local y Git remoto.",
+        "Tabla con descripción y ejemplos de comandos básicos de Git local y Git remoto.",
+        "Referencia al componente formativo Integración continua y coherencia con el proyecto.",
         "Entrega formal en el espacio de la evidencia en Zajuna LMS."
       ],
       activityId: "AA1",
-      session: null
+      session: {
+        file: "proyeccion-evidencia-03.html",
+        slides: 18,
+        title: "AA1-EV03: Git local vs. Git remoto y comandos básicos",
+        blurb: "Arquitectura distribuida, tabla comparativa de diferencias y características (local vs. remoto), comandos esenciales en PowerShell, simulador interactivo del ciclo local ↔ remoto, explorador filtrable de comandos, Integración Continua y estructura del informe PDF."
+      }
     },
     {
       id: "ev-ga7-04",
@@ -917,22 +924,30 @@ window.ADSO_CATALOGO = {
       title: "Instalación y configuración de herramienta de versionamiento (local/web)",
       format: "PDF (documento de instalación)",
       instrument: "IE-GA7-220501096-AA1-EV04",
-      summary: "Documento paso a paso, con pantallazos, de la instalación y configuración de Git en el equipo y de la cuenta en la plataforma remota.",
+      summary: "Documento de instalación paso a paso con pantallazos propios: descarga e instalación de Git for Windows, configuración global en PowerShell, integración con VS Code, cuenta GitHub con 2FA, autenticación HTTPS (GCM) o SSH (Ed25519) y prueba real de git push.",
       steps: [
-        "Instalar Git en el equipo y verificar la versión.",
-        "Configurar nombre, correo y rama principal de Git.",
-        "Crear la cuenta en la plataforma remota (GitHub, GitLab u otra) y configurar la autenticación.",
-        "Documentar cada paso con pantallazos y exportar a PDF."
+        "Descargar Git for Windows desde git-scm.com (o winget) y completar el asistente eligiendo VS Code como editor, rama inicial main, PATH recomendado, Credential Manager y saltos de línea recomendados en Windows.",
+        "Verificar la instalación en PowerShell con git --version y where.exe git, y configurar identidad global (user.name, user.email, init.defaultBranch main, core.editor, core.autocrlf true, pull.rebase false) comprobando con git config --list --show-origin.",
+        "Crear un repositorio local de prueba (prueba-aromasur) con README.md y confirmar el primer commit en rama main.",
+        "Crear o verificar la cuenta en GitHub (con 2FA activo) y configurar autenticación segura mediante HTTPS + Git Credential Manager o llave SSH Ed25519 (ssh -T git@github.com).",
+        "Crear el repositorio remoto vacío, enlazarlo con git remote add origin, ejecutar git push -u origin main y comprobar la integración con Visual Studio Code.",
+        "Documentar cada paso con pantallazos nítidos y propios (sin exponer tokens, contraseñas ni llaves privadas), con portada, introducción y objetivo, y exportar a PDF."
       ],
       criteria: "Selecciona y configura herramientas de versionamiento para el control de cambios en el código.",
       checklist: [
         "Archivo PDF con portada, introducción y objetivo.",
-        "Paso a paso con pantallazos de la instalación local.",
-        "Paso a paso con pantallazos de la configuración remota.",
+        "Paso a paso explicado con pantallazos propios de la instalación y configuración local (git --version y git config --list).",
+        "Paso a paso explicado con pantallazos propios de la cuenta remota en GitHub, autenticación (HTTPS/SSH) y prueba de git push.",
+        "Cero secretos expuestos en capturas (sin llaves privadas, tokens ni códigos 2FA).",
         "Entrega formal en el espacio de la evidencia en Zajuna LMS."
       ],
       activityId: "AA1",
-      session: null
+      session: {
+        file: "proyeccion-evidencia-04.html",
+        slides: 20,
+        title: "AA1-EV04: Instalación y configuración de Git y GitHub",
+        blurb: "Guía paso a paso en Windows/PowerShell: descarga oficial, asistente interactivo de las 6 pantallas clave de Git for Windows, generador interactivo de comandos git config y SSH/HTTPS, primer commit local, cuenta GitHub + 2FA, prueba real de push, VS Code, 6 errores comunes y mapa de 10 capturas para el PDF."
+      }
     },
     {
       id: "ev-ga7-05",

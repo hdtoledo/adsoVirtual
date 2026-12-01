@@ -60,6 +60,8 @@ repoVirtual/
     │   ├── proyeccion.html           # Sesión general de la Guía 07 (11 diapositivas, generada desde el catálogo)
     │   ├── proyeccion-evidencia-01.html  # AA1-EV01: plan de trabajo y versionamiento (21 diapositivas)
     │   ├── proyeccion-evidencia-02.html  # AA1-EV02: estándares de codificación en JavaScript (21 diapositivas)
+    │   ├── proyeccion-evidencia-03.html  # AA1-EV03: Git local vs. Git remoto y comandos básicos (18 diapositivas)
+    │   ├── proyeccion-evidencia-04.html  # AA1-EV04: instalación y configuración de Git y GitHub (20 diapositivas)
     │   └── demos/
     │       └── aa1-ev02-estandares/  # Demo Node.js ejecutable (AromaSur) y .editorconfig que explica la EV02
     ├── _plantilla/
@@ -361,6 +363,30 @@ La tarjeta, la ruta de aprendizaje, el selector de proyección, el pie de págin
   * **Ecosistema, auditoría y automatización:** convenciones de React, Express y BD relacional SQL; **auditoría interactiva antes y después (7 infracciones JS)**; `.editorconfig`, ESLint/Prettier y ejecución en PowerShell (`node src/app.js`); reglas de codificación segura.
   * **Informe y entrega:** estructura sección por sección, ejemplo de redacción, hoja resumen del estándar AromaSur, checklist, errores frecuentes y reto opcional.
 
+### 🟢 Guía 07 · AA1-EV03: Identifica herramientas de versionamiento (`guias/guia-07/proyeccion-evidencia-03.html`)
+* **Código oficial:** `GA7-220501096-AA1-EV03` (conocimiento).
+  * Pide un informe técnico basado en el componente formativo *Integración continua* con tabla de diferencias y características entre Git local y Git remoto, y tabla descriptiva de comandos básicos de ambos ámbitos (portada, introducción y objetivo).
+  * Entrega en PDF. Instrumento: `IE-GA7-220501096-AA1-EV03`.
+  * Criterio: *"Selecciona y configura herramientas de versionamiento para el control de cambios en el código."*
+* **18 diapositivas en 5 bloques:**
+  * **Contexto y fundamentos:** requisitos oficiales, cadena EV01–EV05 de la AA1 e Integración Continua con versionamiento distribuido.
+  * **Git local vs. Git remoto:** zonas locales (`.git/`), rol del repositorio remoto y `origin`, y tabla comparativa de diferencias y características (arquitectura, operación, colaboración y flujo).
+  * **Comandos básicos paso a paso:** mapa visual de 4 zonas, comandos locales (ciclo diario y ramas), comandos remotos (`clone`, `remote`, `fetch`, `pull`, `push`), **simulador interactivo de 9 comandos sobre las 4 zonas** y **tabla maestra filtrable de 14 comandos**.
+  * **Errores comunes y práctica:** 5 confusiones frecuentes entre local y remoto y **6 situaciones prácticas de AromaSur con solución desplegable**.
+  * **Informe y entrega:** estructura del PDF, checklist, envío en Zajuna y reto opcional.
+
+### 🟢 Guía 07 · AA1-EV04: Instalación y configuración de Git local y remoto (`guias/guia-07/proyeccion-evidencia-04.html`)
+* **Código oficial:** `GA7-220501096-AA1-EV04` (desempeño).
+  * Pide un documento de instalación paso a paso con pantallazos de las herramientas de versionamiento local y remota, basado en *Integración continua* (portada, introducción y objetivo).
+  * Entrega en PDF. Instrumento: `IE-GA7-220501096-AA1-EV04`.
+  * Criterio: *"Selecciona y configura herramientas de versionamiento para el control de cambios en el código."*
+* **20 diapositivas en 5 bloques:**
+  * **Contexto y requisitos previos:** requisitos oficiales, prerrequisitos en Windows 10/11 + PowerShell y mapa de 4 fases.
+  * **Instalación de Git local:** descarga oficial (`git-scm.com` / `winget`), **asistente interactivo de las 6 pantallas clave de Git for Windows** y verificación (`git --version`, `where.exe git`).
+  * **Configuración de Git local:** identidad global, rama `main`, editor VS Code y saltos de línea, **generador interactivo de comandos PowerShell (configuración global, remoto HTTPS y SSH Ed25519)** y primer commit local de prueba (`prueba-aromasur`).
+  * **Configuración remota (GitHub):** cuenta verificada + 2FA, repositorio remoto vacío, autenticación segura (HTTPS + GCM vs. llave SSH Ed25519), prueba real de `git push -u origin main` e integración con VS Code y `.gitignore`.
+  * **Errores, capturas y entrega:** diagnóstico de 6 errores frecuentes en Windows, **mapa de 10 pantallazos clave** (6 locales + 4 remotos sin exponer secretos), estructura del documento PDF, checklist y puente a la EV05 (`Programa-Git`).
+
 ---
 
 ## ⌨️ Atajos de Navegación en el Modo Proyección
@@ -375,14 +401,6 @@ La tarjeta, la ruta de aprendizaje, el selector de proyección, el pie de págin
 | <kbd>?</kbd> · <kbd>H</kbd> | Ayuda de atajos |
 | <kbd>Esc</kbd> | Cerrar paneles |
 | Deslizar ← → | Navegación en pantallas táctiles |
-
----|---|
-| <kbd>Espacio</kbd> o <kbd>→</kbd> | Avanzar a la siguiente diapositiva |
-| <kbd>←</kbd> o <kbd>RePág</kbd> | Retroceder a la diapositiva anterior |
-| <kbd>F</kbd> | Alternar modo pantalla completa |
-| <kbd>M</kbd> | Abrir / Cerrar el menú lateral con el índice de 20 diapositivas |
-| <kbd>T</kbd> | Iniciar / Pausar el temporizador de la sesión virtual |
-| <kbd>?</kbd> | Abrir ventana modal de ayuda y atajos |
 
 ---
 

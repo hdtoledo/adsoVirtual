@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<!-- Sesión GA7-220501096-AA1-EV04: Instalación y configuración de herramienta de versionamiento (local/web), caso AromaSur Café -->
+<html lang="es" class="h-full bg-slate-50 antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AA1-EV04: Instalación y configuración de Git y GitHub · ADSO Virtual · SENA CADPH Garzón</title>
+  <meta name="description" content="Sesión paso a paso de la evidencia GA7-220501096-AA1-EV04: descarga e instalación de Git en Windows, configuración global en PowerShell, creación de cuenta en GitHub, autenticación segura (GCM y SSH) y guía de capturas para el PDF.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../assets/logo_green.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../../assets/js/tailwind.config.js?v=2026.12.01.1"></script>
+  <script src="https://unpkg.com/lucide@1.60.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=2026.12.01.1">
+  <link rel="stylesheet" href="../../assets/css/presenter.css?v=2026.12.01.1">
+  <style>
+    pre, code { font-variant-ligatures: none; }
+    .wizard-step-btn[aria-selected="true"] { background: #00324D; color: #ffffff; border-color: #00324D; }
+    @media print {
+      [data-wizard-panel] { display: block !important; margin-bottom: 0.5rem; }
+      [data-wizard-tabs] { display: none !important; }
+      .wizard-step-btn[aria-selected="true"] { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .code-box p { color: #0f172a !important; }
+      .code-box pre { background: #ffffff !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#39A900] selection:text-white" data-evidencia="ev-ga7-04">
+  <div data-presenter="top"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 1 · PORTADA Y OBJETIVOS DE LA SESIÓN                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content active min-h-[580px]" data-title="Portada y objetivos de la sesión" data-section="Bloque 1: Contexto y requisitos previos">
+      <div class="my-auto w-full space-y-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm text-center relative overflow-hidden flex flex-col items-center">
+          <div class="absolute -top-32 -right-32 w-72 h-72 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-sky-50 rounded-full blur-3xl pointer-events-none"></div>
+          <span class="relative inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-6"><span class="w-2 h-2 rounded-full bg-[#39A900]"></span> Guía de Aprendizaje 07 • AA1 • Instalación y configuración</span>
+          <h1 class="relative text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">Instalación y configuración de <span class="text-sena">Git local y GitHub remoto</span></h1>
+          <p class="relative text-sm sm:text-base font-mono font-bold text-slate-500 mb-8">Evidencia oficial: <span class="text-slate-800">GA7-220501096-AA1-EV04</span> · Evidencia de desempeño</p>
+          <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Objetivo</p><p class="text-sm font-semibold text-slate-800 mt-1">Instalar Git en Windows, configurar tu identidad en PowerShell, crear tu cuenta en GitHub y comprobar la conexión remota.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Entregable</p><p class="text-sm font-semibold text-slate-800 mt-1">Documento de instalación en PDF (extensión libre) con paso a paso y pantallazos propios.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Entorno</p><p class="text-sm font-semibold text-slate-800 mt-1">Windows 10/11 · PowerShell · Git for Windows · GitHub · VS Code.</p></div>
+          </div>
+          <div class="relative mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200">Proyecto base: AromaSur Café S.A.S.</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Prepara tu entorno para el video de EV05</span>
+          </div>
+          <button type="button" onclick="presenter.nextSlide()" class="relative mt-8 inline-flex items-center gap-2 bg-[#2D8200] hover:bg-[#246800] text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-colors">Iniciar guía paso a paso <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 2 · QUÉ PIDE LA EVIDENCIA OFICIAL                         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Qué pide la evidencia oficial" data-section="Bloque 1: Contexto y requisitos previos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Requisitos oficiales</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tu manual propio con pantallazos reales de local y remoto</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed"><em>"Tomando como referencia el componente formativo Integración continua, realice la instalación y configuración de las herramientas de control de versionamiento tanto local como remoto."</em></p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-sm min-w-[420px]">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">La guía exige</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué debes incluir en el PDF</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Portada</th><td class="px-3 py-2 text-slate-600 align-top">Aprendiz, ficha, código <code class="font-mono text-xs">GA7-220501096-AA1-EV04</code>, instructor y centro CADPH.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Introducción</th><td class="px-3 py-2 text-slate-600 align-top">Propósito de preparar el entorno local (Git) y remoto (GitHub) para el proyecto.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Objetivo</th><td class="px-3 py-2 text-slate-600 align-top">Instalar, configurar y verificar la herramienta de versionamiento local y web.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Paso a paso local (pantallazos)</th><td class="px-3 py-2 text-slate-600 align-top">Descarga, instalación de Git, <code class="font-mono text-xs">git --version</code>, <code class="font-mono text-xs">git config</code> y commit local de prueba.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Paso a paso remoto (pantallazos)</th><td class="px-3 py-2 text-slate-600 align-top">Cuenta GitHub, repositorio de prueba, autenticación (GCM o SSH) y <code class="font-mono text-xs">git push</code> exitoso.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="badge-check" class="w-5 h-5 text-sena"></i>Criterio de evaluación</h3>
+              <p class="text-sm font-semibold text-slate-800">"Selecciona y configura herramientas de versionamiento para el control de cambios en el código."</p>
+              <p class="text-sm text-slate-600 mt-2">Cada captura debe ser <strong>tuya</strong> (con tu usuario y terminal reales) y llevar una explicación breve de qué hiciste en ese paso.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="package-check" class="w-5 h-5 text-sena"></i>Lineamientos de entrega</h3>
+              <ul class="space-y-1.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Producto: documento de instalación · Extensión: <strong>libre</strong>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Formato: <strong>PDF</strong> · Instrumento: <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">IE-GA7-220501096-AA1-EV04</code>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Espacio en Zajuna: <em>Instalación y configuración de herramienta de versionamiento (local/web). GA7-220501096-AA1-EV04.</em></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 3 · REQUISITOS PREVIOS Y MAPA DE 4 FASES                  -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Requisitos previos y mapa de 4 fases" data-section="Bloque 1: Contexto y requisitos previos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 border-amber-200 text-amber-900"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Antes de comenzar</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Prepara esto en tu equipo y sigue las 4 fases en orden</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Hacer las cosas en este orden evita el error más frecuente: intentar subir código antes de instalar, configurar autoría o autenticar tu cuenta.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-white border border-blue-200 shadow-sm space-y-1.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-blue-800 bg-blue-50 px-2 py-0.5 rounded">Fase 1</span>
+            <h3 class="text-sm font-extrabold text-slate-900">Instalar Git local</h3>
+            <p class="text-xs text-slate-600">Descarga oficial, asistente paso a paso y verificación en PowerShell.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm space-y-1.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Fase 2</span>
+            <h3 class="text-sm font-extrabold text-slate-900">Configurar Git local</h3>
+            <p class="text-xs text-slate-600">Nombre, correo, rama <code class="font-mono">main</code>, editor VS Code y primer commit local.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-indigo-200 shadow-sm space-y-1.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded">Fase 3</span>
+            <h3 class="text-sm font-extrabold text-slate-900">Configurar GitHub (web)</h3>
+            <p class="text-xs text-slate-600">Cuenta verificada, perfil profesional y repositorio de prueba en la nube.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-orange-200 shadow-sm space-y-1.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-orange-800 bg-orange-50 px-2 py-0.5 rounded">Fase 4</span>
+            <h3 class="text-sm font-extrabold text-slate-900">Conectar y comprobar</h3>
+            <p class="text-xs text-slate-600">Autenticación segura (GCM o SSH), <code class="font-mono">git push</code> y verificación en VS Code.</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Lista de requisitos previos</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
+            <div class="flex items-start gap-2"><i data-lucide="laptop" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Windows 10 u 11 (64 bits) con permisos para instalar software.</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="globe" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Acceso a internet y correo electrónico activo que puedas abrir ya.</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="code-xml" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Visual Studio Code</strong> instalado (recomendado antes de instalar Git).</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Atajo de capturas listo: <code class="font-mono bg-slate-100 px-1 rounded">Win + Shift + S</code> para recortar limpio.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 4 · PASO 1: DESCARGAR GIT OFICIAL PARA WINDOWS            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 1: descargar Git oficial para Windows" data-section="Bloque 2: Instalación de Git local">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="download" class="w-3.5 h-3.5"></i> Fase 1 · Paso 1 de 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Descarga Git únicamente desde el sitio oficial</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Usar el instalador oficial evita programas no deseados y te garantiza incluir <strong>Git CLI</strong>, <strong>Git Bash</strong> y <strong>Git Credential Manager</strong>.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Opción A · Descarga web (recomendada para tomar capturas)</h3>
+            <ol class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Abre tu navegador y entra a <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-[#00324D]">https://git-scm.com/downloads/win</code>.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Haz clic en <strong>Click here to download</strong> o elige <strong>64-bit Git for Windows Setup</strong> (versión <em>Standalone Installer</em>).</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>Espera a que baje el archivo <code class="font-mono text-xs">Git-2.xx.x-64-bit.exe</code> en tu carpeta <em>Descargas</em>.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span>Haz doble clic sobre el instalador y acepta el aviso de permisos de Windows.</span></li>
+            </ol>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center gap-2"><i data-lucide="camera" class="w-4 h-4 shrink-0"></i> <strong>Captura #1:</strong> página oficial de descarga o archivo <code class="font-mono">.exe</code> descargado.</p>
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#39A900]"></i>Opción B · Instalación rápida con winget (PowerShell)</span>
+                <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comando winget para instalar Git"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+              </div>
+              <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>winget install --id Git.Git -e --source winget</code></pre>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2 text-xs text-slate-600">
+              <p class="font-extrabold text-slate-900">¿Y si ya tengo Git instalado?</p>
+              <p>Antes de descargar, puedes comprobarlo abriendo PowerShell y escribiendo <code class="font-mono bg-slate-100 px-1 rounded">git --version</code>. Si ya tienes una versión 2.40 o superior, puedes actualizar con el instalador oficial y tomar la captura del asistente igualmente.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 5 · PASO 2: ASISTENTE INTERACTIVO DE WINDOWS              -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 2: pantallas clave del asistente de Windows" data-section="Bloque 2: Instalación de Git local">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Fase 1 · Paso 2 de 9 · Guía interactiva</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">No des "Siguiente" a ciegas: las 6 pantallas clave del instalador</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Haz clic en cada pantalla del asistente para saber qué opción marcar y el porqué técnico de esa elección.</p>
+        </header>
+        <div class="space-y-3" data-wizard>
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Pantallas clave del instalador de Git" data-wizard-tabs>
+            <button type="button" role="tab" id="wiz-tab-1" aria-controls="wiz-panel-1" aria-selected="true" tabindex="0" data-wiz-tab="1" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">1. Componentes</button>
+            <button type="button" role="tab" id="wiz-tab-2" aria-controls="wiz-panel-2" aria-selected="false" tabindex="-1" data-wiz-tab="2" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">2. Editor (VS Code)</button>
+            <button type="button" role="tab" id="wiz-tab-3" aria-controls="wiz-panel-3" aria-selected="false" tabindex="-1" data-wiz-tab="3" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">3. Rama main</button>
+            <button type="button" role="tab" id="wiz-tab-4" aria-controls="wiz-panel-4" aria-selected="false" tabindex="-1" data-wiz-tab="4" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">4. PATH de Windows</button>
+            <button type="button" role="tab" id="wiz-tab-5" aria-controls="wiz-panel-5" aria-selected="false" tabindex="-1" data-wiz-tab="5" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">5. Saltos de línea</button>
+            <button type="button" role="tab" id="wiz-tab-6" aria-controls="wiz-panel-6" aria-selected="false" tabindex="-1" data-wiz-tab="6" class="wizard-step-btn min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">6. Credenciales (GCM)</button>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-1" aria-labelledby="wiz-tab-1" data-wizard-panel="1" class="grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Select Components</p>
+              <h3 class="text-base font-extrabold text-slate-900">Qué marcar</h3>
+              <ul class="space-y-1.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Git Bash Here</strong> y <strong>Git GUI Here</strong> (menú contextual).</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Add a Git Bash Profile to Windows Terminal</strong> (muy cómodo en Windows 11).</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Git LFS</strong> (soporte para archivos grandes, ya viene marcado).</span></li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+              <p class="font-extrabold text-slate-900">¿Por qué importa?</p>
+              <p>Permite abrir la terminal directamente dentro de cualquier carpeta de AromaSur con clic derecho, y añade Git Bash dentro de Windows Terminal junto a PowerShell.</p>
+              <p class="font-bold text-emerald-800 pt-1">Captura #2 sugerida: esta pantalla o la barra de instalación completándose.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-2" aria-labelledby="wiz-tab-2" data-wizard-panel="2" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Choosing the default editor used by Git</p>
+              <h3 class="text-base font-extrabold text-slate-900">Elige: Use Visual Studio Code as Git's default editor</h3>
+              <p class="text-sm text-slate-600">Por defecto viene seleccionado <strong>Vim</strong>. Cambia el desplegable a <strong>Visual Studio Code</strong> (requiere tener VS Code ya instalado; si no, usa Nano).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-xs text-amber-950">
+              <p class="font-extrabold">¿Por qué evitar Vim si estás empezando?</p>
+              <p>Si algún día ejecutas <code class="font-mono">git commit</code> sin <code class="font-mono">-m</code> o haces un merge, Git abrirá el editor por defecto. En Vim muchos aprendices se quedan atrapados sin saber cómo salir (<code class="font-mono">:q!</code>); en VS Code simplemente escribes, guardas y cierras la pestaña.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-3" aria-labelledby="wiz-tab-3" data-wizard-panel="3" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Adjusting the name of the initial branch</p>
+              <h3 class="text-base font-extrabold text-slate-900">Elige: Override the default branch name → <code class="font-mono text-emerald-700">main</code></h3>
+              <p class="text-sm text-slate-600">Marca la segunda opción y asegúrate de que el cuadro diga exactamente <code class="font-mono font-bold">main</code>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs text-emerald-950">
+              <p class="font-extrabold">¿Por qué es clave?</p>
+              <p>GitHub crea todos los repositorios nuevos con la rama principal llamada <code class="font-mono">main</code>. Si dejas <code class="font-mono">master</code> en local, tendrás dos ramas diferentes al subir tu primer proyecto en EV04 y EV05.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-4" aria-labelledby="wiz-tab-4" data-wizard-panel="4" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Adjusting your PATH environment</p>
+              <h3 class="text-base font-extrabold text-slate-900">Elige: Git from the command line and also from 3rd-party software</h3>
+              <p class="text-sm text-slate-600">Es la opción recomendada (segunda opción). Agrega <code class="font-mono">git</code> al PATH del sistema de manera segura.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+              <p class="font-extrabold text-slate-900">¿Por qué importa?</p>
+              <p>Sin esta opción, PowerShell y la terminal integrada de VS Code mostrarán el error <em>"git no se reconoce como un comando"</em> y solo podrías usar Git dentro de Git Bash.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-5" aria-labelledby="wiz-tab-5" data-wizard-panel="5" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Configuring the line ending conversions</p>
+              <h3 class="text-base font-extrabold text-slate-900">Elige: Checkout Windows-style, commit Unix-style line endings</h3>
+              <p class="text-sm text-slate-600">Primera opción (recomendada en Windows). Convierte a <code class="font-mono">LF</code> al guardar en Git para compatibilidad con Linux/macOS.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs text-slate-600">
+              <p class="font-extrabold text-slate-900">¿Por qué importa?</p>
+              <p>Evita que Git marque cientos de líneas modificadas por una diferencia invisible entre saltos de línea de Windows (<code class="font-mono">CRLF</code>) y Unix (<code class="font-mono">LF</code>). Además se complementa con <code class="font-mono">.editorconfig</code> de EV02.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="wiz-panel-6" aria-labelledby="wiz-tab-6" data-wizard-panel="6" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="space-y-2">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Pantalla: Choosing a credential helper</p>
+              <h3 class="text-base font-extrabold text-slate-900">Elige: Git Credential Manager (GCM)</h3>
+              <p class="text-sm text-slate-600">Deja marcada la primera opción. En las pantallas restantes (SSH executable, HTTPS backend, MinTTY, default pull) conserva los valores recomendados y pulsa <strong>Install</strong>.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 text-xs text-emerald-950">
+              <p class="font-extrabold">¿Por qué importa?</p>
+              <p>Git Credential Manager abre una ventana segura del navegador para iniciar sesión en GitHub con un clic y guarda el token de forma cifrada en el Administrador de Credenciales de Windows.</p>
+              <p class="font-bold pt-1">Captura #3 sugerida: pantalla final "Completing the Git Setup Wizard".</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 6 · PASO 3: VERIFICAR INSTALACIÓN EN POWERSHELL           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 3: verificar la instalación en PowerShell" data-section="Bloque 2: Instalación de Git local">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="terminal" class="w-3.5 h-3.5"></i> Fase 1 · Paso 3 de 9 · Verificación</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Comprueba que Windows reconoce Git antes de seguir</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed"><strong>Importante:</strong> si tenías PowerShell o VS Code abiertos antes de instalar, <strong>ciérralos y ábrelos de nuevo</strong> para que recarguen la variable PATH.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden flex flex-col min-w-0">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#39A900]"></i>Ejecuta en PowerShell</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de verificación de Git"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git --version
+where.exe git</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-mono mb-1.5">Salida esperada</p>
+              <pre class="p-3 rounded-xl bg-[#001B29] border border-white/10 text-[12px] text-slate-200 overflow-x-auto"><code>git version 2.47.1.windows.1
+C:\Program Files\Git\cmd\git.exe</code></pre>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <h3 class="text-base font-extrabold text-slate-900">¿Qué confirma cada comando?</h3>
+              <ul class="space-y-2 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><code class="font-mono text-xs bg-slate-100 px-1 rounded">git --version</code> confirma que Git responde y muestra el número de versión exacto.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><code class="font-mono text-xs bg-slate-100 px-1 rounded">where.exe git</code> muestra la ruta real en tu PC (<code class="font-mono text-xs">C:\Program Files\Git\cmd\git.exe</code>).</span></li>
+              </ul>
+            </div>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Captura #4:</strong> toma pantallazo de tu consola PowerShell mostrando <code class="font-mono">git --version</code> y la ruta devuelta por <code class="font-mono">where.exe git</code>.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 7 · PASO 4: CONFIGURAR IDENTIDAD GLOBAL                   -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 4: configurar nombre y correo global" data-section="Bloque 3: Configuración de Git local">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="user-check" class="w-3.5 h-3.5"></i> Fase 2 · Paso 4 de 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Firma cada commit con tu nombre y tu correo de GitHub</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Git <strong>no te dejará hacer commits</strong> sin conocer quién los crea. La bandera <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">--global</code> guarda esta configuración en <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">~/.gitconfig</code> para todos tus proyectos.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Reemplaza con tus datos reales</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de identidad Git"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git config --global user.name "Laura Gomez"
+git config --global user.email "laura.gomez@ejemplo.com"</code></pre>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2 text-sm text-slate-600">
+              <h3 class="text-base font-extrabold text-slate-900">¿Por qué el correo debe coincidir con GitHub?</h3>
+              <p>GitHub vincula tus commits a tu perfil y a tu gráfico de contribuciones comparando el <code class="font-mono text-xs">user.email</code>. Si usas un correo distinto, tus commits aparecerán sin avatar ni enlace a tu cuenta.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i>
+              <p><strong>Privacidad opcional:</strong> si no quieres exponer tu correo personal en repositorios públicos, GitHub te da un correo privado tipo <code class="font-mono">123456+usuario@users.noreply.github.com</code> en <em>Settings → Emails</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 8 · PASO 5: RAMA PRINCIPAL, EDITOR Y SALTOS DE LÍNEA      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 5: rama principal, editor y saltos de línea" data-section="Bloque 3: Configuración de Git local">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="settings" class="w-3.5 h-3.5"></i> Fase 2 · Paso 5 de 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">4 ajustes recomendados para evitar problemas en Windows</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Incluso si ya marcaste opciones en el instalador, ejecutar estos comandos asegura que tu entorno coincida al 100 % con el estándar del curso.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm min-w-[660px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Comando en PowerShell</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué hace y por qué se configura</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D]">git config --global init.defaultBranch main</th><td class="px-3 py-2 text-xs text-slate-600">Garantiza que todo nuevo <code class="font-mono">git init</code> cree la rama <code class="font-mono">main</code> igual que GitHub.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D]">git config --global core.editor "code --wait"</th><td class="px-3 py-2 text-xs text-slate-600">Abre Visual Studio Code cuando Git necesite que redactes un mensaje y espera a que cierres la pestaña.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D]">git config --global core.autocrlf true</th><td class="px-3 py-2 text-xs text-slate-600">En Windows, normaliza saltos de línea a <code class="font-mono">LF</code> al confirmar, evitando conflictos entre sistemas operativos.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D]">git config --global pull.rebase false</th><td class="px-3 py-2 text-xs text-slate-600">Define fusión estándar (merge) en <code class="font-mono">git pull</code> y elimina avisos de configuración al traer cambios.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-100 border border-slate-200 text-xs text-slate-700">
+          <i data-lucide="search" class="w-4 h-4 text-[#00324D] mt-0.5 shrink-0"></i>
+          <p><strong>Verificación inmediata:</strong> corre <code class="font-mono font-bold">git config --list --show-origin</code> para ver cada valor y en qué archivo quedó guardado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 9 · GENERADOR INTERACTIVO DE COMANDOS GIT CONFIG + SSH    -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Generador interactivo de configuración local y SSH" data-section="Bloque 3: Configuración de Git local">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="terminal" class="w-3.5 h-3.5"></i> Herramienta interactiva</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Genera tus comandos exactos de PowerShell</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Escribe tu nombre y tu correo de GitHub (todo se procesa localmente en tu navegador, nada se envía por red) y copia los comandos listos para ejecutar.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4" data-generador-git>
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div>
+              <label for="gen-nombre" class="block text-xs font-extrabold text-slate-700 mb-1">Tu nombre completo</label>
+              <input id="gen-nombre" type="text" value="Laura Gomez" placeholder="Ej. Carlos Mendoza" autocomplete="name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+            </div>
+            <div>
+              <label for="gen-correo" class="block text-xs font-extrabold text-slate-700 mb-1">Correo de tu cuenta GitHub</label>
+              <input id="gen-correo" type="email" value="laura.gomez@ejemplo.com" placeholder="tu.correo@ejemplo.com" autocomplete="email" spellcheck="false" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+            </div>
+            <div>
+              <label for="gen-usuario" class="block text-xs font-extrabold text-slate-700 mb-1">Usuario de GitHub (sin @)</label>
+              <input id="gen-usuario" type="text" value="lauragomez-dev" placeholder="tu-usuario" autocomplete="username" spellcheck="false" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+            </div>
+            <p id="gen-aviso" aria-live="polite" class="hidden text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"></p>
+            <p class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Captura #5:</strong> toma pantallazo de PowerShell tras ejecutar <code class="font-mono">git config --list --show-origin</code> mostrando tu nombre y correo.</span></p>
+          </div>
+          <div class="lg:col-span-3 space-y-3 min-w-0">
+            <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] overflow-hidden">
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+                <span class="font-mono text-[11px] text-emerald-300">1. Configuración global de Git (PowerShell)</span>
+                <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de configuración global personalizados"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+              </div>
+              <pre class="p-3.5 overflow-x-auto text-[12px] leading-relaxed text-slate-100"><code id="gen-out-config" aria-live="polite"></code></pre>
+            </div>
+            <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] overflow-hidden">
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+                <span class="font-mono text-[11px] text-sky-300">2. Comando remoto HTTPS + llave SSH Ed25519 (referencia Fase 4)</span>
+                <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de remoto y SSH personalizados"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+              </div>
+              <pre class="p-3.5 overflow-x-auto text-[12px] leading-relaxed text-slate-100"><code id="gen-out-remoto" aria-live="polite"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 10 · COMPROBACIÓN LOCAL: PRIMER REPOSITORIO DE PRUEBA     -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Comprobación local: primer commit de prueba" data-section="Bloque 3: Configuración de Git local">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="circle-check" class="w-3.5 h-3.5"></i> Fase 2 · Prueba local</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Crea un repositorio local de prueba y confirma tu primer commit</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Antes de conectar con internet, comprueba que tu Git local crea la rama <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">main</code> y registra tu nombre y correo correctamente.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Paso a paso</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos del repositorio local de prueba"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>mkdir $HOME\proyectos\prueba-aromasur
+cd $HOME\proyectos\prueba-aromasur
+git init
+Set-Content -Path README.md -Value "# Prueba Git AromaSur" -Encoding UTF8
+git status
+git add README.md
+git commit -m "chore: inicializa repositorio de prueba"
+git log --oneline -n 1</code></pre>
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="code-box bg-[#001B29] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Salida esperada</p>
+              <pre class="leading-relaxed"><code>Initialized empty Git repository in C:/Users/.../prueba-aromasur/.git/
+[main (root-commit) 9d41e20] chore: inicializa repositorio de prueba
+ 1 file changed, 1 insertion(+)
+9d41e20 (HEAD -&gt; main) chore: inicializa repositorio de prueba</code></pre>
+            </div>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Captura #6:</strong> pantallazo de PowerShell donde se vea <code class="font-mono">git commit</code> y <code class="font-mono">git log</code> confirmando la rama <code class="font-mono">main</code>.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 11 · PASO 6: CREAR Y VERIFICAR CUENTA EN GITHUB           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 6: crear y verificar tu cuenta en GitHub" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> Fase 3 · Paso 6 de 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Crea tu cuenta profesional en GitHub (plataforma remota)</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Tu perfil de GitHub será tu portafolio técnico durante ADSO y al buscar empleo. Elige un nombre de usuario limpio y profesional.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <ol class="space-y-2.5">
+            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Entra a <code class="font-mono">https://github.com/signup</code></strong> e ingresa el mismo correo que configuraste en <code class="font-mono">git config --global user.email</code>.</div></li>
+            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Crea una contraseña segura</strong> (mínimo 12 caracteres combinando letras, números y símbolos; nunca la compartas ni la muestres en capturas).</div></li>
+            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Elige un usuario profesional:</strong> ejemplo <code class="font-mono">lauragomez-dev</code> o <code class="font-mono">cmendoza-adso</code> (evita apodos informales).</div></li>
+            <li class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-indigo-700 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Verifica tu correo:</strong> abre tu bandeja de entrada, copia el código de 8 dígitos y activa la verificación en dos pasos (2FA) desde <em>Settings → Password and authentication</em>.</div></li>
+          </ol>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <h3 class="flex items-center gap-2 text-sm font-extrabold text-slate-900"><i data-lucide="shield-check" class="w-4 h-4 text-sena"></i>¿Ya tenías cuenta de GitHub?</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">No crees otra. Inicia sesión, revisa en <em>Settings → Emails</em> que tu correo coincida con <code class="font-mono">git config</code>, actualiza tu nombre visible en <em>Profile</em> y toma la captura de tu panel principal autenticado.</p>
+            </div>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Captura #7:</strong> tu perfil o panel principal de GitHub con sesión iniciada (ocultando cualquier dato sensible).</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 12 · PASO 7: CREAR REPOSITORIO REMOTO DE PRUEBA           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 7: crear repositorio remoto en GitHub" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Fase 3 · Paso 7 de 9</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Crea un repositorio remoto vacío para enlazarlo con tu PC</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">En la esquina superior derecha de GitHub haz clic en <strong>+ → New repository</strong> (o entra a <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">https://github.com/new</code>).</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Parámetros exactos en el formulario</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Repository name:</strong> <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">prueba-aromasur</code> (en minúsculas, sin espacios ni tildes).</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Description:</strong> <em>Repositorio de verificación de Git y GitHub - GA7 AA1 EV04</em>.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Visibility:</strong> <strong>Public</strong> (para que el instructor pueda consultarlo si compartes el enlace).</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="triangle-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i><span><strong>Initialize this repository:</strong> deja <strong>DESMARCADAS</strong> las opciones <em>Add a README</em>, <em>.gitignore</em> y <em>license</em>.</span></li>
+            </ul>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5 leading-relaxed">
+              <p class="font-extrabold">¿Por qué dejarlo 100 % vacío al crearlo?</p>
+              <p>Porque en la prueba local (diapositiva 10) ya creaste un commit local con <code class="font-mono">README.md</code>. Si GitHub crea otro commit distinto, al hacer <code class="font-mono">git push</code> rechazará la subida por historiales divergentes. Vacío = conexión limpia al primer intento.</p>
+            </div>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Captura #8:</strong> pantalla de creación del repositorio y vista inicial con la URL <code class="font-mono">https://github.com/tu-usuario/prueba-aromasur.git</code>.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 13 · PASO 8: AUTENTICACIÓN SEGURA (GCM VS SSH)            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 8: autenticación segura (HTTPS+GCM vs SSH)" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="key-round" class="w-3.5 h-3.5"></i> Fase 4 · Paso 8 de 9 · Seguridad</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">GitHub ya no acepta contraseñas en consola: elige tu método seguro</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Desde 2021 GitHub exige autenticación moderna para operaciones de escritura (<code class="font-mono text-xs">git push</code>). Conoce las dos formas oficiales y elige una para tu equipo.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <article class="p-5 rounded-2xl bg-white border-2 border-emerald-300 shadow-sm space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Método A · Recomendado para empezar</span>
+            <h3 class="text-base font-extrabold text-slate-900">HTTPS + Git Credential Manager (GCM)</h3>
+            <p class="text-sm text-slate-600">Usa la URL <code class="font-mono text-xs">https://github.com/usuario/repo.git</code>. En el primer <code class="font-mono text-xs">git push</code> se abre tu navegador, pulsas <em>Authorize</em> y Windows guarda el acceso cifrado automáticamente.</p>
+            <p class="text-xs font-semibold text-emerald-800">Ventaja: cero configuración manual de archivos; funciona en redes corporativas o de centro SENA.</p>
+          </article>
+          <article class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-200">Método B · Estándar profesional</span>
+            <h3 class="text-base font-extrabold text-slate-900">Llave criptográfica SSH (Ed25519)</h3>
+            <p class="text-sm text-slate-600">Usa la URL <code class="font-mono text-xs">git@github.com:usuario/repo.git</code>. Generas un par de claves (privada en tu PC, pública en GitHub) para autenticarte sin abrir el navegador.</p>
+            <p class="text-xs font-semibold text-slate-700">Ventaja: rápido, muy usado en industria y servidores Linux/CI. Ideal como reto avanzado.</p>
+          </article>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-rose-700 mt-0.5 shrink-0"></i>
+          <p><strong>Regla de seguridad obligatoria:</strong> nunca pegues tokens personales (<code class="font-mono">ghp_...</code>), contraseñas ni claves privadas SSH dentro de comandos, repositorios ni capturas de tu PDF.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 14 · PASO 8A: CONECTAR CON HTTPS + GCM                    -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 8A: conectar y subir con HTTPS + GCM" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Fase 4 · Método A (HTTPS + GCM)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Enlaza tu repositorio local con GitHub y haz tu primer <code class="font-mono text-emerald-700">git push</code></h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Desde PowerShell, dentro de <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">prueba-aromasur</code>, ejecuta estos comandos cambiando <code class="font-mono text-xs">tu-usuario</code> por tu usuario real de GitHub.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Conectar y publicar</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos para conectar y subir por HTTPS"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git remote add origin https://github.com/tu-usuario/prueba-aromasur.git
+git remote -v
+git branch -M main
+git push -u origin main</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-mono mb-1.5">Qué pasará al correr git push</p>
+              <p class="text-xs text-slate-200 leading-relaxed">Aparecerá la ventana <strong>Connect to GitHub</strong> de Git Credential Manager. Haz clic en <strong>Sign in with your browser</strong> y autoriza la aplicación en tu navegador.</p>
+            </div>
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="code-box bg-[#001B29] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Salida esperada cuando funciona</p>
+              <pre class="leading-relaxed"><code>To https://github.com/tu-usuario/prueba-aromasur.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</code></pre>
+            </div>
+            <p class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-start gap-2"><i data-lucide="camera" class="w-4 h-4 mt-0.5 shrink-0"></i><span><strong>Capturas #9 y #10:</strong> (9) PowerShell con <code class="font-mono">git remote -v</code> y <code class="font-mono">git push -u origin main</code> exitoso; (10) página web de GitHub recargada mostrando tu <code class="font-mono">README.md</code> y tu commit.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 15 · PASO 8B: LLAVE SSH ED25519 (ALTERNATIVA PRO)         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 8B: configurar llave SSH Ed25519 (alternativa)" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="key-round" class="w-3.5 h-3.5"></i> Fase 4 · Método B (Opcional / Pro)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Configurar llave SSH Ed25519 en PowerShell</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Si prefieres trabajar por SSH (o quieres sumarlo como plus en tu informe), genera una clave <strong>Ed25519</strong> y registra solo la parte pública (<code class="font-mono text-xs">.pub</code>) en GitHub.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Generar, copiar clave pública y probar</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos para generar y probar llave SSH"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code># 1. Crear par de llaves (Enter en ruta; define passphrase recomendada o Enter para omitir)
+ssh-keygen -t ed25519 -C "laura.gomez@ejemplo.com"
+
+# 2. Copiar SOLO la clave pública al portapapeles
+Get-Content $HOME\.ssh\id_ed25519.pub | Set-Clipboard
+
+# 3. Tras pegarla en GitHub, verificar la conexión
+ssh -T git@github.com
+
+# 4. Apuntar origin a la URL SSH (o usar add si omitiste el Paso 8A)
+git remote set-url origin git@github.com:tu-usuario/prueba-aromasur.git
+git push -u origin main</code></pre>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2 text-xs text-slate-600">
+              <h3 class="text-sm font-extrabold text-slate-900">Dónde pegarla en GitHub</h3>
+              <ol class="space-y-1.5">
+                <li>1. En GitHub entra a <strong>Settings → SSH and GPG keys → New SSH key</strong>.</li>
+                <li>2. En <em>Title</em> pon el equipo (ej. <em>Portátil Windows ADSO</em>) y en <em>Key</em> pega con <code class="font-mono">Ctrl + V</code>.</li>
+                <li>3. Al correr <code class="font-mono">ssh -T git@github.com</code> escribe <code class="font-mono">yes</code> si pregunta huella y verás: <code class="font-mono text-emerald-800">Hi usuario! You've successfully authenticated...</code></li>
+              </ol>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950 flex items-start gap-2">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-rose-700 mt-0.5 shrink-0"></i>
+              <p><strong>Cuidado:</strong> <code class="font-mono">id_ed25519.pub</code> es pública; <code class="font-mono">id_ed25519</code> (sin extensión) es <strong>privada</strong> y jamás debe salir de tu PC ni aparecer en una captura.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 16 · PASO 9: INTEGRACIÓN CON VS CODE Y .GITIGNORE         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 9: integración con VS Code y .gitignore" data-section="Bloque 4: Configuración remota (GitHub)">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-sky-50 border-sky-200 text-sky-800"><i data-lucide="code-xml" class="w-3.5 h-3.5"></i> Fase 4 · Paso 9 de 9 · Entorno de trabajo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Verifica Git en Visual Studio Code y protege tu repo con <code class="font-mono text-[#00324D]">.gitignore</code></h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Para las actividades AA2 a AA5 trabajarás desde VS Code. Comprueba que detecta tu repositorio y nunca subas carpetas pesadas ni secretos.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Verificación en VS Code</h3>
+            <ol class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span>Desde PowerShell dentro de <code class="font-mono text-xs">prueba-aromasur</code> escribe <code class="font-mono text-xs bg-slate-100 px-1 rounded">code .</code> para abrir el proyecto.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span>Pulsa <code class="font-mono text-xs bg-slate-100 px-1 rounded">Ctrl + Shift + G</code> (icono de rama) y verifica que aparece la rama <code class="font-mono text-xs">main</code> abajo a la izquierda.</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-[#00324D] text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span>En la esquina inferior izquierda (icono de cuenta), inicia sesión con tu cuenta de <strong>GitHub</strong> para sincronizar cómodamente.</span></li>
+            </ol>
+          </div>
+          <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden flex flex-col min-w-0">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300"><i data-lucide="file-code" class="w-3.5 h-3.5 text-[#39A900]"></i>.gitignore base para Node.js + React (AromaSur)</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar archivo .gitignore base"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200 flex-1"><code># Dependencias (se reinstalan con npm install)
+node_modules/
+
+# Variables de entorno y secretos (NUNCA subir)
+.env
+.env.local
+
+# Compilados y archivos temporales del sistema
+dist/
+build/
+.DS_Store
+Thumbs.db</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 17 · ERRORES COMUNES DE INSTALACIÓN Y CONEXIÓN            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Errores comunes y cómo solucionarlos" data-section="Bloque 5: Errores, capturas y entrega">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-rose-50 border-rose-200 text-rose-800"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i> Solución de problemas</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">6 errores frecuentes al instalar o subir a GitHub (y su solución)</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Si te aparece uno de estos mensajes en PowerShell, no desinstales todo: aplica la corrección exacta.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-xs min-w-[700px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-rose-700">Error en consola</th>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Causa habitual</th>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-emerald-800">Solución en PowerShell</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">El término 'git' no se reconoce</th><td class="px-3 py-2 text-slate-600">PowerShell estaba abierto antes de instalar o faltó marcar el PATH.</td><td class="px-3 py-2 text-slate-700">Cierra y reabre PowerShell; si persiste, reinstala eligiendo la 2.ª opción de PATH.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">Author identity unknown</th><td class="px-3 py-2 text-slate-600">Intentaste hacer commit sin configurar nombre ni correo.</td><td class="px-3 py-2 font-mono text-slate-700">git config --global user.name / user.email</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">Support for password authentication was removed</th><td class="px-3 py-2 text-slate-600">Escribiste tu contraseña de GitHub en consola en lugar de usar GCM/SSH.</td><td class="px-3 py-2 text-slate-700">Actualiza Git for Windows con GCM activado y autentica desde el navegador.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">error: remote origin already exists</th><td class="px-3 py-2 text-slate-600">Ya habías agregado <code class="font-mono">origin</code> antes y quieres cambiar la URL.</td><td class="px-3 py-2 font-mono text-slate-700">git remote set-url origin &lt;nueva-url&gt;</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">failed to push some refs (fetch first)</th><td class="px-3 py-2 text-slate-600">Creaste un README en GitHub antes de subir tus commits locales.</td><td class="px-3 py-2 font-mono text-slate-700">git pull origin main --rebase; git push</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">Permission denied (publickey)</th><td class="px-3 py-2 text-slate-600">Usas URL SSH pero tu llave <code class="font-mono">.pub</code> no está cargada en GitHub.</td><td class="px-3 py-2 text-slate-700">Agrega <code class="font-mono">id_ed25519.pub</code> en GitHub Settings o cambia el remoto a HTTPS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 18 · MAPA DE CAPTURAS OBLIGATORIAS                        -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Mapa de capturas para el documento PDF" data-section="Bloque 5: Errores, capturas y entrega">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="camera" class="w-3.5 h-3.5"></i> Evidencia gráfica</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Los 10 pantallazos que demuestran tu instalación completa</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Acompaña cada captura con 2 o 3 líneas explicando el paso realizado. Recorta la ventana con <code class="font-mono text-xs bg-slate-100 px-1 rounded">Win + Shift + S</code> para que el texto sea legible.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-white rounded-2xl border border-blue-200 p-4 shadow-sm space-y-2">
+            <h3 class="text-sm font-extrabold text-blue-900 flex items-center gap-2"><i data-lucide="laptop" class="w-4 h-4"></i> Bloque Local (Capturas 1 a 6)</h3>
+            <ol class="space-y-1.5 text-slate-600">
+              <li><strong>#1</strong> Descarga oficial de Git for Windows desde <code class="font-mono">git-scm.com</code>.</li>
+              <li><strong>#2</strong> Asistente de instalación mostrando opciones clave (Editor / Rama <code class="font-mono">main</code> / PATH).</li>
+              <li><strong>#3</strong> Finalización exitosa del instalador (<em>Completing the Git Setup Wizard</em>).</li>
+              <li><strong>#4</strong> PowerShell ejecutando <code class="font-mono">git --version</code> y <code class="font-mono">where.exe git</code>.</li>
+              <li><strong>#5</strong> PowerShell mostrando <code class="font-mono">git config --list --show-origin</code> con tu nombre y correo.</li>
+              <li><strong>#6</strong> Primer commit local en <code class="font-mono">prueba-aromasur</code> (<code class="font-mono">git status</code>, <code class="font-mono">git commit</code>, <code class="font-mono">git log</code>).</li>
+            </ol>
+          </div>
+          <div class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-2">
+            <h3 class="text-sm font-extrabold text-indigo-900 flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4"></i> Bloque Remoto (Capturas 7 a 10)</h3>
+            <ol class="space-y-1.5 text-slate-600">
+              <li><strong>#7</strong> Cuenta de GitHub creada/verificada con tu usuario profesional visible.</li>
+              <li><strong>#8</strong> Creación del repositorio remoto <code class="font-mono">prueba-aromasur</code> vacío y su URL.</li>
+              <li><strong>#9</strong> Conexión <code class="font-mono">git remote -v</code>, autorización GCM (o <code class="font-mono">ssh -T</code>) y <code class="font-mono">git push -u origin main</code>.</li>
+              <li><strong>#10</strong> Repositorio en GitHub web mostrando tu archivo <code class="font-mono">README.md</code> y tu commit publicado.</li>
+            </ol>
+            <p class="pt-2 text-[11px] font-bold text-rose-800">Nunca incluyas contraseñas, tokens personales ni llaves SSH privadas en las imágenes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 19 · ESTRUCTURA DEL DOCUMENTO DE INSTALACIÓN PDF          -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Estructura del documento de instalación PDF" data-section="Bloque 5: Errores, capturas y entrega">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Organización del PDF</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Esqueleto sugerido para tu documento de EV04</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Ordena tu documento como una guía reproducible: cualquier compañero debe poder repetir tu instalación leyéndolo.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <ol class="lg:col-span-3 space-y-2">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">1</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Portada:</strong> nombre del documento, <code class="font-mono">GA7-220501096-AA1-EV04</code>, aprendiz, ficha, instructor, centro CADPH y fecha.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">2</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Introducción y objetivo:</strong> qué herramientas instalas (Git local + GitHub remoto) y para qué proyecto formativo.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">3</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Instalación y configuración local:</strong> pasos numerados con Capturas #1 a #6 y los comandos ejecutados.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">4</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Configuración remota y prueba de conexión:</strong> pasos numerados con Capturas #7 a #10 y enlace al repositorio de prueba.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">5</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Conclusiones y referencias:</strong> validación de que el entorno quedó operativo y fuentes consultadas (componente <em>Integración continua</em>, Git Docs y GitHub Docs).</div></li>
+          </ol>
+          <div class="lg:col-span-2 space-y-3">
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-5 text-xs text-emerald-950 space-y-2">
+              <p class="text-sm font-extrabold">Resumen de lo aprendido en EV04</p>
+              <p>Instalaste Git correctamente en Windows con rama <code class="font-mono">main</code> y editor VS Code, configuraste tu autoría global en PowerShell, creaste tu cuenta profesional en GitHub y comprobaste la sincronización segura sin contraseñas en texto plano.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1.5">
+              <p class="font-extrabold text-slate-900">Puente directo a EV05 (Video MP4)</p>
+              <p>Con este entorno ya verificado, en la próxima sesión (<code class="font-mono">AA1-EV05</code>) crearás el repositorio público <code class="font-mono">Programa-Git</code> y grabarás el video ejecutando los comandos sin fallos de autenticación.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 20 · CHECKLIST Y ENTREGA EN ZAJUNA                        -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Checklist y entrega en Zajuna" data-section="Bloque 5: Errores, capturas y entrega">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> Entrega en Zajuna</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Verifica cada punto antes de subir tu PDF</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Lista de chequeo basada en el instrumento <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">IE-GA7-220501096-AA1-EV04</code>.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <ol class="space-y-2">
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">1</span><span class="text-sm text-slate-700">Portada formal, introducción y objetivo claros.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">2</span><span class="text-sm text-slate-700">Paso a paso explicado con pantallazos propios y legibles de la instalación local de Git.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">3</span><span class="text-sm text-slate-700">Captura de <code class="font-mono text-xs">git --version</code> y <code class="font-mono text-xs">git config --list --show-origin</code> con tu autoría real.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">4</span><span class="text-sm text-slate-700">Paso a paso con pantallazos de la cuenta GitHub, repositorio remoto y <code class="font-mono text-xs">git push</code> exitoso.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">5</span><span class="text-sm text-slate-700">Sin contraseñas, tokens ni claves privadas visibles en ninguna imagen, exportado en <strong>PDF</strong>.</span></li>
+          </ol>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="cloud-upload" class="w-5 h-5 text-sena"></i>Envío oficial</h3>
+              <div class="text-sm text-slate-600 leading-relaxed space-y-1.5">
+                <p>Nombre sugerido: <code class="font-mono text-[0.85em] px-1 py-0.5 rounded bg-slate-100 text-slate-800">GA7-220501096-AA1-EV04_Nombre_Apellido.pdf</code></p>
+                <p>Espacio en Zajuna: <em>Instalación y configuración de herramienta de versionamiento (local/web). GA7-220501096-AA1-EV04.</em></p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="rocket" class="w-5 h-5 text-sena"></i>Reto opcional</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Configura también tu llave SSH Ed25519, agrega el archivo <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.gitignore</code> de AromaSur a <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">prueba-aromasur</code>, haz un segundo commit y adjunta la captura de <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ssh -T git@github.com</code> en tu documento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div data-presenter="bottom"></div>
+  <!-- ?v= obliga a descargar el catálogo y el motor vigentes en lugar de la copia en caché -->
+  <script src="../../assets/js/catalogo.js?v=2026.12.01.1"></script>
+  <script src="../../assets/js/presenter.js?v=2026.12.01.1"></script>
+  <script>
+    // 1. Selector interactivo de pantallas del asistente de Git en Windows (diapositiva 5)
+    (function () {
+      const raiz = document.querySelector('[data-wizard]');
+      if (!raiz) return;
+      const tabs = [...raiz.querySelectorAll('[data-wiz-tab]')];
+      const panels = [...raiz.querySelectorAll('[data-wizard-panel]')];
+
+      function activar(tab, enfocar) {
+        const id = tab.dataset.wizTab;
+        tabs.forEach((t) => {
+          const activa = t === tab;
+          t.setAttribute('aria-selected', String(activa));
+          t.setAttribute('tabindex', activa ? '0' : '-1');
+        });
+        panels.forEach((p) => p.classList.toggle('hidden', p.dataset.wizardPanel !== id));
+        if (enfocar) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activar(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            e.stopPropagation();
+            activar(tabs[nextIdx], true);
+          }
+        });
+      });
+    })();
+
+    // 2. Generador interactivo de comandos git config y conexión remota (diapositiva 9)
+    (function () {
+      const raiz = document.querySelector('[data-generador-git]');
+      if (!raiz) return;
+
+      const nombreEl = document.getElementById('gen-nombre');
+      const correoEl = document.getElementById('gen-correo');
+      const usuarioEl = document.getElementById('gen-usuario');
+      const avisoEl = document.getElementById('gen-aviso');
+      const outConfig = document.getElementById('gen-out-config');
+      const outRemoto = document.getElementById('gen-out-remoto');
+
+      const REGEX_INSEGURO_TEXTO = /["'`$\\;|&<>(){}%[\]\u2018-\u201F\u2032-\u2037\u00AB\u00BB\x00-\x1F\x7F\u2028\u2029]/g;
+
+      function sanearNombre(texto) {
+        const bruto = String(texto || '');
+        const limpio = bruto.replace(REGEX_INSEGURO_TEXTO, '').trim();
+        return { valor: limpio || 'Tu Nombre Apellido', filtrado: limpio !== bruto.trim() };
+      }
+
+      function sanearCorreo(texto) {
+        const bruto = String(texto || '').trim();
+        const limpio = bruto.replace(/[^a-zA-Z0-9._+\-@]/g, '');
+        return { valor: limpio || 'tu.correo@ejemplo.com', filtrado: limpio !== bruto };
+      }
+
+      function sanearUsuario(texto) {
+        const bruto = String(texto || '').trim();
+        const limpio = bruto.replace(/[^a-zA-Z0-9-]/g, '');
+        return { valor: limpio || 'tu-usuario', filtrado: limpio !== bruto };
+      }
+
+      function actualizar() {
+        const rNombre = sanearNombre(nombreEl.value);
+        const rCorreo = sanearCorreo(correoEl.value);
+        const rUsuario = sanearUsuario(usuarioEl.value);
+        const nombre = rNombre.valor;
+        const correo = rCorreo.valor;
+        const usuario = rUsuario.valor;
+
+        if (avisoEl) {
+          const huboFiltro = rNombre.filtrado || rCorreo.filtrado || rUsuario.filtrado;
+          avisoEl.classList.toggle('hidden', !huboFiltro);
+          avisoEl.textContent = huboFiltro
+            ? 'Se omitieron caracteres especiales no seguros para PowerShell al generar los comandos.'
+            : '';
+        }
+
+        outConfig.textContent = [
+          `git config --global user.name "${nombre}"`,
+          `git config --global user.email "${correo}"`,
+          'git config --global init.defaultBranch main',
+          'git config --global core.editor "code --wait"',
+          'git config --global core.autocrlf true',
+          'git config --global pull.rebase false',
+          'git config --list --show-origin'
+        ].join('\n');
+
+        outRemoto.textContent = [
+          '# Ejecutar en Fase 4 dentro de prueba-aromasur (creada en diapositiva 10)',
+          '# Opción A: HTTPS + Git Credential Manager',
+          `git remote add origin https://github.com/${usuario}/prueba-aromasur.git`,
+          'git push -u origin main',
+          '',
+          '# Opción B (opcional): llave SSH Ed25519 + remoto SSH',
+          `ssh-keygen -t ed25519 -C "${correo}"`,
+          `# Remoto SSH: git remote add origin git@github.com:${usuario}/prueba-aromasur.git`
+        ].join('\n');
+      }
+
+      [nombreEl, correoEl, usuarioEl].forEach((el) => el.addEventListener('input', actualizar));
+      actualizar();
+    })();
+  </script>
+</body>
+</html>

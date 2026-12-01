@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<!-- Sesión GA7-220501096-AA1-EV03: Identifica herramientas de versionamiento (Git local vs Git remoto), caso AromaSur Café -->
+<html lang="es" class="h-full bg-slate-50 antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AA1-EV03: Git local vs Git remoto y comandos básicos · ADSO Virtual · SENA CADPH Garzón</title>
+  <meta name="description" content="Sesión interactiva de la evidencia GA7-220501096-AA1-EV03: diferencias, características y comandos básicos de Git local y Git remoto con simulador de las 4 zonas y tabla filtrable, caso AromaSur Café.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../assets/logo_green.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../../assets/js/tailwind.config.js?v=2026.12.01.1"></script>
+  <script src="https://unpkg.com/lucide@1.60.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=2026.12.01.1">
+  <link rel="stylesheet" href="../../assets/css/presenter.css?v=2026.12.01.1">
+  <style>
+    pre, code { font-variant-ligatures: none; }
+    .sim-cmd[aria-pressed="true"] { background: #00324D; color: #ffffff; border-color: #00324D; }
+    .sim-zona[data-activa="true"] { border-color: #39A900; background: #ecfdf5; box-shadow: 0 0 0 2px #39A900 inset; }
+    .filtro-cmd[aria-pressed="true"] { background: #00324D; color: #ffffff; border-color: #00324D; }
+    @media print {
+      [data-caso-respuesta] { display: block !important; }
+      [data-caso-btn] { display: none !important; }
+      .sim-zona[data-activa="true"] { background: #f8fafc !important; box-shadow: none !important; border-color: #0f172a !important; }
+      .sim-cmd[aria-pressed="true"],
+      .filtro-cmd[aria-pressed="true"] { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .code-box p { color: #0f172a !important; }
+      .code-box > div { background: transparent !important; border-color: #cbd5e1 !important; }
+      .print-surface { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .print-surface * { color: #0f172a !important; background: transparent !important; }
+      [data-tabla-scroll] { max-height: none !important; overflow: visible !important; }
+      tr[data-cmd-row].hidden { display: table-row !important; }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#39A900] selection:text-white" data-evidencia="ev-ga7-03">
+  <div data-presenter="top"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 1 · PORTADA Y OBJETIVOS DE LA SESIÓN                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content active min-h-[580px]" data-title="Portada y objetivos de la sesión" data-section="Bloque 1: Contexto y fundamentos">
+      <div class="my-auto w-full space-y-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm text-center relative overflow-hidden flex flex-col items-center">
+          <div class="absolute -top-32 -right-32 w-72 h-72 bg-orange-50 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
+          <span class="relative inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-6"><span class="w-2 h-2 rounded-full bg-[#39A900]"></span> Guía de Aprendizaje 07 • AA1 • Versionamiento</span>
+          <h1 class="relative text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">Identifica herramientas de versionamiento: <span class="text-sena">Git local vs Git remoto</span></h1>
+          <p class="relative text-sm sm:text-base font-mono font-bold text-slate-500 mb-8">Evidencia oficial: <span class="text-slate-800">GA7-220501096-AA1-EV03</span> · Evidencia de conocimiento</p>
+          <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Objetivo</p><p class="text-sm font-semibold text-slate-800 mt-1">Diferenciar Git local de Git remoto y dominar la función de cada comando básico antes de instalarlo y usarlo en tu proyecto.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Entregable</p><p class="text-sm font-semibold text-slate-800 mt-1">Documento informe técnico en PDF (extensión libre) con tablas comparativas y de comandos.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Referencia</p><p class="text-sm font-semibold text-slate-800 mt-1">Componente formativo <em>Integración continua</em> · Caso AromaSur Café S.A.S.</p></div>
+          </div>
+          <div class="relative mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-900 border border-orange-200">Sin instalaciones aún (las harás en EV04)</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Terminal de referencia: PowerShell en Windows</span>
+          </div>
+          <button type="button" onclick="presenter.nextSlide()" class="relative mt-8 inline-flex items-center gap-2 bg-[#2D8200] hover:bg-[#246800] text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-colors">Iniciar explicación <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 2 · QUÉ PIDE LA EVIDENCIA OFICIAL                         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Qué pide la evidencia oficial" data-section="Bloque 1: Contexto y fundamentos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Requisitos oficiales</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Dos tablas claras y bien explicadas dentro de un informe técnico</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed"><em>"Tomando como referencia el componente formativo Integración continua, realice una tabla con las diferencias entre el sistema de control de versionamiento Git local y Git remoto."</em></p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-sm min-w-[420px]">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Elemento obligatorio</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué debe contener tu informe</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Portada</th><td class="px-3 py-2 text-slate-600 align-top">Título, código <code class="font-mono text-xs">GA7-220501096-AA1-EV03</code>, nombre, ficha, instructor y centro CADPH.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Introducción</th><td class="px-3 py-2 text-slate-600 align-top">Qué es el control de versiones distribuido y su papel en la integración continua.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Objetivo</th><td class="px-3 py-2 text-slate-600 align-top">Comparar Git local y remoto e identificar los comandos esenciales de ambos entornos.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Tabla 1 · Diferencias y características</th><td class="px-3 py-2 text-slate-600 align-top">Comparación estructurada criterio por criterio entre Git local y Git remoto.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Tabla 2 · Comandos básicos</th><td class="px-3 py-2 text-slate-600 align-top">Comandos esenciales de Git local y remoto con descripción clara y ejemplo práctico.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="badge-check" class="w-5 h-5 text-sena"></i>Criterio de evaluación</h3>
+              <div class="text-sm text-slate-600 leading-relaxed space-y-2">
+                <p class="text-base font-semibold text-slate-800">"Selecciona y configura herramientas de versionamiento para el control de cambios en el código."</p>
+                <p>Si no entiendes qué ocurre en tu PC (local) frente a lo que ocurre en GitHub (remoto), terminarás perdiendo trabajo o sobrescribiendo cambios de tu equipo.</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="package-check" class="w-5 h-5 text-sena"></i>Lineamientos de entrega</h3>
+              <ul class="space-y-1.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Producto: documento informe técnico · Extensión: <strong>libre</strong>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Formato: <strong>PDF</strong> · Instrumento: <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">IE-GA7-220501096-AA1-EV03</code>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span>Espacio en Zajuna: <em>Identifica herramientas de versionamiento. GA7-220501096-AA1-EV03.</em></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 3 · DÓNDE ENCAJA EN LA ACTIVIDAD AA1                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Dónde encaja en la actividad AA1" data-section="Bloque 1: Contexto y fundamentos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Hilo conductor · AA1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Primero entiendes el mapa (EV03), luego instalas (EV04) y grabas (EV05)</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Las tres últimas evidencias de la AA1 forman un bloque continuo: conocimiento teórico-práctico, instalación real y demostración en video.</p>
+        </header>
+        <ol class="grid grid-cols-1 md:grid-cols-5 gap-2">
+          <li class="relative p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV01</p><p class="text-sm font-extrabold mt-1 text-slate-900">Plan y selección</p><p class="text-xs mt-1 text-slate-600">Elegiste Git + GitHub y definiste ramas para AromaSur.</p></li>
+          <li class="relative p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV02</p><p class="text-sm font-extrabold mt-1 text-slate-900">Estándares JS</p><p class="text-xs mt-1 text-slate-600">Reglas de estilo para JavaScript, Express, React y SQL.</p></li>
+          <li class="print-surface relative p-4 rounded-2xl bg-[#00324D] text-white shadow-sm"><p class="font-mono text-xs font-extrabold text-emerald-300">AA1-EV03</p><p class="text-sm font-extrabold mt-1">Git local vs remoto</p><p class="text-xs mt-1 text-slate-200">Diferencias, características y comandos básicos.</p><span class="absolute top-2 right-2 text-[9px] font-extrabold uppercase bg-[#2D8200] px-1.5 py-0.5 rounded">Hoy</span></li>
+          <li class="relative p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV04</p><p class="text-sm font-extrabold mt-1 text-slate-900">Instalación</p><p class="text-xs mt-1 text-slate-600">Instalas Git, creas cuenta GitHub y los conectas con capturas.</p></li>
+          <li class="relative p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV05</p><p class="text-sm font-extrabold mt-1 text-slate-900">Video en acción</p><p class="text-xs mt-1 text-slate-600">Ejecutas y explicas esos comandos con <code class="font-mono">Programa-Git</code>.</p></li>
+        </ol>
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-950">
+          <i data-lucide="lightbulb" class="w-5 h-5 text-emerald-700 mt-0.5 shrink-0"></i>
+          <p><strong>Requisitos previos para esta sesión:</strong> haber revisado el componente formativo <em>Integración continua</em> en Zajuna y tener claro qué proyecto estás construyendo (usaremos <strong>AromaSur Café</strong> como hilo conductor; tú puedes adaptar los ejemplos a tu proyecto formativo).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 4 · INTEGRACIÓN CONTINUA Y CONTROL DISTRIBUIDO            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Integración continua y versionamiento distribuido" data-section="Bloque 1: Contexto y fundamentos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 border-amber-200 text-amber-900"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Componente formativo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Por qué la integración continua necesita un repositorio local y uno remoto</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">La <strong>integración continua (CI)</strong> consiste en integrar pequeños cambios de código con frecuencia y verificarlos automáticamente. Git es el puente que hace eso posible porque es <strong>distribuido</strong>.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+            <span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center"><i data-lucide="hard-drive" class="w-5 h-5"></i></span>
+            <h3 class="text-base font-extrabold text-slate-900">1. Sin control o solo local</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Si guardas copias como <code class="font-mono text-xs bg-slate-100 px-1 rounded">proyecto_final_v3_ahora_si.zip</code>, no sabes qué cambió, quién lo hizo ni cómo volver atrás cuando algo falla.</p>
+          </article>
+          <article class="p-5 rounded-2xl bg-white border border-orange-200 shadow-sm space-y-2">
+            <span class="w-10 h-10 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center"><i data-lucide="git-branch" class="w-5 h-5"></i></span>
+            <h3 class="text-base font-extrabold text-slate-900">2. Git distribuido (local + remoto)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Cada aprendiz tiene en su PC <strong>el historial completo</strong> del proyecto (Git local) y sincroniza sus avances contra un servidor compartido en la nube (Git remoto).</p>
+          </article>
+          <article class="p-5 rounded-2xl bg-white border border-emerald-200 shadow-sm space-y-2">
+            <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i data-lucide="refresh-cw" class="w-5 h-5"></i></span>
+            <h3 class="text-base font-extrabold text-slate-900">3. Integración continua (CI)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Cada vez que haces <code class="font-mono text-xs bg-emerald-50 px-1 rounded">git push</code> al remoto, la plataforma puede correr ESLint, pruebas automáticas y revisar conflictos antes de mezclar a <code class="font-mono text-xs">main</code>.</p>
+          </article>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-100 border border-slate-200 text-sm text-slate-800">
+          <i data-lucide="shield-check" class="w-5 h-5 text-[#00324D] mt-0.5 shrink-0"></i>
+          <p><strong>Aclaración clave que nunca debes confundir:</strong> <strong>Git</strong> es el motor de control de versiones instalado en tu equipo. <strong>GitHub / GitLab / Bitbucket</strong> son plataformas web que hospedan repositorios Git remotos y añaden herramientas de colaboración.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 5 · QUÉ ES GIT LOCAL                                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Qué es Git local y sus 3 áreas en tu PC" data-section="Bloque 2: Git local vs Git remoto">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="laptop" class="w-3.5 h-3.5"></i> Entorno local</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Git local: tu historial completo vive en la carpeta oculta <code class="font-mono text-[#00324D]">.git/</code></h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Cuando ejecutas <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">git init</code> en la carpeta de AromaSur, Git crea un repositorio privado en tu disco duro. Todo lo local funciona <strong>sin conexión a internet</strong> y en milisegundos.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-white border-2 border-slate-200 shadow-sm space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">Área 1</span>
+            <h3 class="text-base font-extrabold text-slate-900">Directorio de trabajo <span class="block text-xs font-mono font-semibold text-slate-500">Working Directory</span></h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Son los archivos reales que ves y editas en VS Code (<code class="font-mono text-xs">producto.js</code>, <code class="font-mono text-xs">index.html</code>). Aquí los cambios todavía <strong>no están guardados</strong> en el historial.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">Área 2</span>
+            <h3 class="text-base font-extrabold text-slate-900">Área de preparación <span class="block text-xs font-mono font-semibold text-amber-800">Staging Area / Index</span></h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Es la "bandeja de salida" donde eliges con <code class="font-mono text-xs">git add</code> qué archivos exactos entrarán en la siguiente fotografía. Te permite separar cambios ordenados.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border-2 border-emerald-200 shadow-sm space-y-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Área 3</span>
+            <h3 class="text-base font-extrabold text-slate-900">Repositorio local <span class="block text-xs font-mono font-semibold text-emerald-700">Carpeta .git/</span></h3>
+            <p class="text-sm text-slate-600 leading-relaxed">Al ejecutar <code class="font-mono text-xs">git commit</code>, Git sella una fotografía inmutable (con hash SHA, fecha, autor y mensaje) dentro de tu equipo.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-start gap-2.5">
+            <i data-lucide="wifi-off" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i>
+            <p><strong>Ventaja clave:</strong> puedes programar, crear ramas, comparar cambios y hacer commits en el aula o sin internet; cuando recuperes red, subes todo.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 flex items-start gap-2.5">
+            <i data-lucide="triangle-alert" class="w-4 h-4 text-rose-700 mt-0.5 shrink-0"></i>
+            <p><strong>Riesgo si solo usas local:</strong> si se daña tu disco o borras la carpeta sin haber subido nada al remoto, pierdes el código y nadie más del equipo puede colaborar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 6 · QUÉ ES GIT REMOTO                                     -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Qué es Git remoto y cómo colabora el equipo" data-section="Bloque 2: Git local vs Git remoto">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> Entorno remoto (Web)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Git remoto: el punto de encuentro en la nube para respaldar y colaborar</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Un <strong>repositorio remoto</strong> es una copia de tu repositorio alojada en un servidor en internet (como <strong>GitHub</strong>, GitLab o Bitbucket). Por convención, Git lo identifica con el alias <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">origin</code>.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900"><i data-lucide="globe" class="w-5 h-5 text-indigo-700"></i>¿Qué aporta Git remoto que el local no tiene?</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Respaldo fuera de tu PC:</strong> si tu portátil falla, clonas el repositorio en otro equipo y recuperas el 100 % del historial.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Colaboración simultánea:</strong> varios aprendices trabajan en ramas distintas del mismo proyecto AromaSur y luego integran sus cambios.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Pull Requests y revisión:</strong> permite revisar código línea por línea, comentar y aprobar antes de fusionar a <code class="font-mono text-xs">main</code>.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-sena mt-0.5 shrink-0"></i><span><strong>Evidencia trazable y CI/CD:</strong> el instructor verifica tu progreso real por fecha y autor, y GitHub Actions puede ejecutar pruebas automáticas.</span></li>
+            </ul>
+          </div>
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] p-5 text-slate-100 flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-2">¿Qué es <code class="font-mono">origin</code>?</p>
+              <p class="text-sm text-slate-200 leading-relaxed">Para no escribir toda la URL cada vez que subes o descargas código, Git guarda un <strong>apodo</strong> (alias) que apunta al servidor remoto:</p>
+            </div>
+            <div class="bg-[#001B29] rounded-xl p-3.5 border border-white/10 font-mono text-xs space-y-1.5 overflow-x-auto">
+              <p class="text-slate-400"># Alias → Dirección real en GitHub</p>
+              <p class="text-emerald-300">origin  https://github.com/usuario/aromasur-api.git (fetch)</p>
+              <p class="text-emerald-300">origin  https://github.com/usuario/aromasur-api.git (push)</p>
+            </div>
+            <p class="text-xs text-slate-300 flex items-start gap-2"><i data-lucide="wifi" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i><span><strong>Requisito:</strong> toda operación remota (<code class="font-mono">clone</code>, <code class="font-mono">fetch</code>, <code class="font-mono">pull</code>, <code class="font-mono">push</code>) exige conexión de red y autenticación (HTTPS con GCM o llave SSH).</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 7 · TABLA COMPARATIVA PARTE 1 (ARQUITECTURA Y OPERACIÓN)  -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Tabla comparativa (1/2): arquitectura y operación" data-section="Bloque 2: Git local vs Git remoto">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="table" class="w-3.5 h-3.5"></i> Tabla 1 del informe · Parte 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Diferencias y características: Git local vs Git remoto (1/2)</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Usa estos criterios técnicos como base para construir la primera tabla obligatoria de tu informe técnico (redáctala con tus propias palabras y ejemplos).</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm min-w-[680px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Criterio</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-blue-800">Git local (en tu PC)</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-indigo-800">Git remoto (GitHub / GitLab / Bitbucket)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Ubicación física</th><td class="px-3 py-2 text-slate-600">Disco duro del equipo del desarrollador (carpeta oculta <code class="font-mono text-xs">.git/</code>).</td><td class="px-3 py-2 text-slate-600">Servidor en la nube o servidor privado corporativo accesible por URL.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Conexión a internet</th><td class="px-3 py-2 text-slate-600"><strong>No requiere internet</strong>; funciona 100 % offline.</td><td class="px-3 py-2 text-slate-600"><strong>Requiere conexión de red</strong> (HTTPS o SSH) para sincronizar.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Velocidad</th><td class="px-3 py-2 text-slate-600">Casi instantánea (lectura y escritura directa en disco local).</td><td class="px-3 py-2 text-slate-600">Depende del ancho de banda y latencia de internet.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Acceso y visibilidad</th><td class="px-3 py-2 text-slate-600">Privado del usuario en esa máquina; nadie más ve los commits hasta hacer <code class="font-mono text-xs">push</code>.</td><td class="px-3 py-2 text-slate-600">Compartido por permisos (público o privado por equipo/organización).</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Autenticación</th><td class="px-3 py-2 text-slate-600">Solo requiere firma de autoría (<code class="font-mono text-xs">user.name</code> y <code class="font-mono text-xs">user.email</code>).</td><td class="px-3 py-2 text-slate-600">Exige credenciales seguras: OAuth vía Git Credential Manager, token PAT o llave SSH.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Respaldo y recuperación</th><td class="px-3 py-2 text-slate-600">Vulnerable a pérdida, formateo o daño del computador.</td><td class="px-3 py-2 text-slate-600">Respaldo persistente en la nube con alta disponibilidad.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 8 · TABLA COMPARATIVA PARTE 2 (COLABORACIÓN Y FLUJO)      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Tabla comparativa (2/2): colaboración y flujo" data-section="Bloque 2: Git local vs Git remoto">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="table" class="w-3.5 h-3.5"></i> Tabla 1 del informe · Parte 2</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Diferencias y características: Git local vs Git remoto (2/2)</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">En equipos ADSO reales no eliges uno u otro: <strong>trabajas en local y publicas en remoto</strong>. Aquí ves cómo se complementan.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm min-w-[680px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Criterio</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-blue-800">Git local (en tu PC)</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-indigo-800">Git remoto (plataforma web)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Trabajo en equipo</th><td class="px-3 py-2 text-slate-600">Individual: pruebas, borradores y commits propios antes de compartir.</td><td class="px-3 py-2 text-slate-600">Colaborativo: integra el código de múltiples desarrolladores en paralelo.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Revisión de código</th><td class="px-3 py-2 text-slate-600">Autorrevisión mediante <code class="font-mono text-xs">git diff</code> y <code class="font-mono text-xs">git log</code>.</td><td class="px-3 py-2 text-slate-600">Pull Requests / Merge Requests con comentarios, aprobaciones y reglas de protección en <code class="font-mono text-xs">main</code>.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Integración continua (CI)</th><td class="px-3 py-2 text-slate-600">Ejecución manual de pruebas y linters locales (ESLint, Node).</td><td class="px-3 py-2 text-slate-600">Pipelines automáticos (GitHub Actions / GitLab CI) en cada <code class="font-mono text-xs">push</code> o PR.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Gestión de incidencias</th><td class="px-3 py-2 text-slate-600">No incluye tablero ni seguimiento de tareas.</td><td class="px-3 py-2 text-slate-600">Incluye Issues, Milestones, Wikis, Releases y tableros Kanban (Projects).</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Interfaz habitual</th><td class="px-3 py-2 text-slate-600">Consola (PowerShell, Git Bash), VS Code o GitHub Desktop.</td><td class="px-3 py-2 text-slate-600">Navegador web (portal de GitHub) conectado a Git CLI por HTTPS o SSH.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900">Comandos típicos</th><td class="px-3 py-2 font-mono text-xs text-blue-900">init, status, add, commit, log, diff, branch, switch, merge</td><td class="px-3 py-2 font-mono text-xs text-indigo-900">clone, remote, push, fetch, pull</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 9 · MAPA VISUAL DE LAS 4 ZONAS DE GIT                     -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Mapa visual de las 4 zonas de Git" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-orange-50 border-orange-200 text-orange-800"><i data-lucide="layers" class="w-3.5 h-3.5"></i> Ciclo de vida del código</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Cómo viaja un archivo de AromaSur desde tu PC hasta GitHub</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Cada comando de Git mueve o consulta archivos entre estas <strong>4 zonas</strong>. Si memorizas este esquema, nunca usarás comandos "de memoria" sin entenderlos.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+          <div class="grid grid-cols-4 gap-3 min-w-[740px]">
+            <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300 space-y-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-slate-700 bg-white px-2 py-0.5 rounded border border-slate-200"><i data-lucide="laptop" class="w-3 h-3"></i> Local · 1</span>
+              <p class="text-sm font-extrabold text-slate-900">Working Directory</p>
+              <p class="text-xs text-slate-600">Editas <code class="font-mono">producto.js</code> en VS Code.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border-2 border-amber-300 space-y-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-amber-900 bg-white px-2 py-0.5 rounded border border-amber-200"><i data-lucide="laptop" class="w-3 h-3"></i> Local · 2</span>
+              <p class="text-sm font-extrabold text-slate-900">Staging Area</p>
+              <p class="text-xs text-slate-600">Cambios elegidos y listos para sellar.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border-2 border-emerald-300 space-y-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200"><i data-lucide="laptop" class="w-3 h-3"></i> Local · 3</span>
+              <p class="text-sm font-extrabold text-slate-900">Repositorio Local</p>
+              <p class="text-xs text-slate-600">Commits guardados en tu carpeta <code class="font-mono">.git/</code>.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-50/70 border-2 border-indigo-300 space-y-2">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase text-indigo-800 bg-white px-2 py-0.5 rounded border border-indigo-200"><i data-lucide="cloud" class="w-3 h-3"></i> Remoto · 4</span>
+              <p class="text-sm font-extrabold text-slate-900">Repositorio Remoto</p>
+              <p class="text-xs text-slate-600">Copia publicada en GitHub (<code class="font-mono">origin</code>).</p>
+            </div>
+          </div>
+          <div class="mt-4 grid grid-cols-3 gap-3 min-w-[740px] text-xs font-mono font-bold">
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-center">1 → 2 : git add &lt;archivo&gt;</div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-center">2 → 3 : git commit -m "mensaje"</div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-center">3 → 4 : git push origin main</div>
+          </div>
+          <div class="mt-2.5 grid grid-cols-2 gap-3 min-w-[740px] text-xs font-mono font-bold">
+            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-center">4 → 3 (sin tocar archivos): git fetch origin</div>
+            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 text-center">4 → 3 → 1 (descarga y fusiona): git pull origin main</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500"><strong>Tip para tu informe PDF:</strong> incluir un diagrama simple de estas 4 zonas (puedes hacerlo en Draw.io, Canva o Word) antes de la tabla de comandos hace que el informe sea mucho más claro y profesional.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 10 · COMANDOS BÁSICOS DE GIT LOCAL (CREAR Y GUARDAR)      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Comandos básicos de Git local (crear y guardar)" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="terminal" class="w-3.5 h-3.5"></i> Git local · Ciclo diario</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Los 6 comandos locales que usarás todos los días</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Ninguno de estos comandos toca internet. Se ejecutan en <strong>PowerShell</strong> dentro de la carpeta del proyecto AromaSur.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-[#00324D]">git init</p><p class="text-xs text-slate-600 mt-1">Inicializa un repositorio Git vacío creando la carpeta oculta <code class="font-mono">.git/</code> en el directorio actual.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-[#00324D]">git status</p><p class="text-xs text-slate-600 mt-1">Muestra la rama actual, archivos sin seguimiento (<em>untracked</em>), modificados y preparados en staging. <strong>Úsalo antes y después de cada paso.</strong></p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-[#00324D]">git add &lt;archivo&gt; <span class="text-slate-600">o</span> git add .</p><p class="text-xs text-slate-600 mt-1">Pasa los cambios del directorio de trabajo al área de preparación (staging) para incluirlos en el próximo commit.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-[#00324D]">git commit -m "feat: agrega modelo producto"</p><p class="text-xs text-slate-600 mt-1">Registra permanentemente los archivos del staging en el historial local con un mensaje descriptivo.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-[#00324D]">git log --oneline <span class="text-slate-600">y</span> git diff</p><p class="text-xs text-slate-600 mt-1"><code class="font-mono">log</code> lista el historial de commits; <code class="font-mono">diff</code> muestra línea por línea qué cambió antes de preparar o confirmar.</p></div>
+          </div>
+          <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden flex flex-col min-w-0">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#39A900]"></i>Ejemplo en PowerShell (flujo local AromaSur)</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos locales de PowerShell"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-auto text-[12px] leading-relaxed text-slate-100 flex-1"><code>PS C:\proyectos\aromasur&gt; git init
+Initialized empty Git repository in C:/proyectos/aromasur/.git/
+
+PS C:\proyectos\aromasur&gt; git status
+On branch main
+Untracked files:
+        src/modelo/producto.js
+
+PS C:\proyectos\aromasur&gt; git add src/modelo/producto.js
+PS C:\proyectos\aromasur&gt; git commit -m "feat: crea clase Producto"
+[main (root-commit) a4f1c2e] feat: crea clase Producto
+ 1 file changed, 45 insertions(+)
+
+PS C:\proyectos\aromasur&gt; git log --oneline
+a4f1c2e (HEAD -&gt; main) feat: crea clase Producto</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 11 · COMANDOS LOCALES DE RAMAS Y CORRECCIÓN               -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Comandos locales: ramas y corrección segura" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="git-merge" class="w-3.5 h-3.5"></i> Git local · Ramas</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Trabajar en ramas sin dañar la versión estable (<code class="font-mono text-[#00324D]">main</code>)</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Una <strong>rama</strong> es una línea paralela de desarrollo. Te permite construir una funcionalidad nueva (por ejemplo el carrito de pedidos) y fusionarla a <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">main</code> solo cuando funciona bien.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-sm min-w-[440px]">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Comando</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué hace</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] align-top">git branch</th><td class="px-3 py-2 text-slate-600 text-xs">Lista las ramas locales y marca con <code class="font-mono">*</code> la rama activa.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] align-top">git switch -c feature/pedidos</th><td class="px-3 py-2 text-slate-600 text-xs">Crea una rama nueva y cambia a ella de inmediato (equivale al clásico <code class="font-mono">git checkout -b</code>).</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] align-top">git switch main</th><td class="px-3 py-2 text-slate-600 text-xs">Regresa a la rama principal <code class="font-mono">main</code>.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] align-top">git merge feature/pedidos</th><td class="px-3 py-2 text-slate-600 text-xs">Integra los commits de <code class="font-mono">feature/pedidos</code> dentro de la rama donde estás parado.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] align-top">git restore &lt;archivo&gt;</th><td class="px-3 py-2 text-slate-600 text-xs">Descarta cambios no guardados en un archivo y lo devuelve al último commit.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] overflow-hidden">
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+                <span class="font-mono text-[11px] text-slate-300">Secuencia segura en PowerShell</span>
+                <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de ramas"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+              </div>
+              <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git switch -c feature/catalogo
+# ... editas y pruebas el catálogo ...
+git add .
+git commit -m "feat: lista productos de cafe"
+git switch main
+git merge feature/catalogo</code></pre>
+            </div>
+            <div class="flex items-start gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i>
+              <p><strong>¿Por qué verás <code class="font-mono">checkout</code> en guías antiguas?</strong> Desde Git 2.23 existen <code class="font-mono">git switch</code> (para cambiar ramas) y <code class="font-mono">git restore</code> (para restaurar archivos). Separarlos evita borrar trabajo por error, aunque <code class="font-mono">checkout</code> sigue funcionando.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 12 · COMANDOS BÁSICOS DE GIT REMOTO                       -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Comandos básicos de Git remoto" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Git remoto · Sincronización</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Los 6 comandos que conectan tu equipo con GitHub</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Estos comandos sí usan red. Con ellos descargas proyectos, vinculas tu repositorio local, publicas tus commits y traes los avances del equipo.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git clone &lt;url&gt;</p><p class="text-xs text-slate-600 mt-1">Descarga un repositorio remoto completo (archivos + historial + remoto <code class="font-mono">origin</code> configurado) en una carpeta nueva.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git remote add origin &lt;url&gt;</p><p class="text-xs text-slate-600 mt-1">Conecta un repositorio local ya existente con su repositorio vacío en GitHub bajo el apodo <code class="font-mono">origin</code>.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git remote -v</p><p class="text-xs text-slate-600 mt-1">Verifica qué remotos están configurados y muestra las URL de descarga (<em>fetch</em>) y subida (<em>push</em>).</p></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git push -u origin main</p><p class="text-xs text-slate-600 mt-1">Envía tus commits locales a la rama <code class="font-mono">main</code> de GitHub. La bandera <code class="font-mono">-u</code> enlaza las ramas para que luego baste escribir <code class="font-mono">git push</code>.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git fetch origin</p><p class="text-xs text-slate-600 mt-1">Descarga información de nuevos commits del remoto <strong>sin modificar</strong> tus archivos de trabajo. Ideal para revisar antes de mezclar.</p></div>
+            <div class="p-3.5 rounded-xl bg-white border border-indigo-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-indigo-900">git pull origin main</p><p class="text-xs text-slate-600 mt-1">Descarga los cambios remotos y los fusiona inmediatamente en tu rama actual (<code class="font-mono">fetch + merge</code>).</p></div>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-sm text-indigo-950">
+          <i data-lucide="compass" class="w-5 h-5 text-indigo-700 mt-0.5 shrink-0"></i>
+          <p><strong>Diferencia favorita de evaluación (<code class="font-mono">fetch</code> vs <code class="font-mono">pull</code>):</strong> <code class="font-mono">git fetch</code> solo <em>mira y descarga</em> las novedades del remoto sin tocar tu código; <code class="font-mono">git pull</code> descarga <em>y aplica</em> los cambios sobre tu carpeta actual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 13 · SIMULADOR INTERACTIVO DE LAS 4 ZONAS DE GIT          -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Simulador interactivo: las 4 zonas de Git" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="play" class="w-3.5 h-3.5"></i> Simulador interactivo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pulsa un comando y observa qué zona se activa en AromaSur</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Haz clic en cada comando para ver si es <strong>local</strong> o <strong>remoto</strong>, qué zonas conecta y qué salida produce en PowerShell.</p>
+        </header>
+        <div class="space-y-3" data-simulador-git>
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Comandos de Git para simular">
+            <button type="button" data-sim-cmd="init" aria-pressed="true" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git init</button>
+            <button type="button" data-sim-cmd="status" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git status</button>
+            <button type="button" data-sim-cmd="add" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git add .</button>
+            <button type="button" data-sim-cmd="commit" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git commit</button>
+            <button type="button" data-sim-cmd="remote" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git remote add</button>
+            <button type="button" data-sim-cmd="push" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git push</button>
+            <button type="button" data-sim-cmd="fetch" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git fetch</button>
+            <button type="button" data-sim-cmd="pull" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git pull</button>
+            <button type="button" data-sim-cmd="clone" aria-pressed="false" class="sim-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 font-mono text-xs font-bold transition-colors">git clone</button>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div data-sim-zona="working" data-activa="false" class="sim-zona p-3 rounded-2xl bg-white border-2 border-slate-200 transition-colors">
+              <div class="flex items-center justify-between gap-1"><p class="text-[10px] font-extrabold uppercase text-slate-600">Zona 1 · Local</p><span data-sim-badge class="hidden text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Activa</span></div>
+              <p class="text-xs font-extrabold text-slate-900 mt-0.5">Working Directory</p>
+            </div>
+            <div data-sim-zona="staging" data-activa="false" class="sim-zona p-3 rounded-2xl bg-white border-2 border-slate-200 transition-colors">
+              <div class="flex items-center justify-between gap-1"><p class="text-[10px] font-extrabold uppercase text-slate-600">Zona 2 · Local</p><span data-sim-badge class="hidden text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Activa</span></div>
+              <p class="text-xs font-extrabold text-slate-900 mt-0.5">Staging Area</p>
+            </div>
+            <div data-sim-zona="local" data-activa="true" class="sim-zona p-3 rounded-2xl bg-white border-2 border-slate-200 transition-colors">
+              <div class="flex items-center justify-between gap-1"><p class="text-[10px] font-extrabold uppercase text-slate-600">Zona 3 · Local</p><span data-sim-badge class="text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Activa</span></div>
+              <p class="text-xs font-extrabold text-slate-900 mt-0.5">Repositorio Local (.git)</p>
+            </div>
+            <div data-sim-zona="remote" data-activa="false" class="sim-zona p-3 rounded-2xl bg-white border-2 border-slate-200 transition-colors">
+              <div class="flex items-center justify-between gap-1"><p class="text-[10px] font-extrabold uppercase text-slate-600">Zona 4 · Remoto</p><span data-sim-badge class="hidden text-[10px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Activa</span></div>
+              <p class="text-xs font-extrabold text-slate-900 mt-0.5">GitHub (origin)</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-4" aria-live="polite" aria-atomic="true">
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-sim-ambito class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase bg-blue-50 text-blue-800 border border-blue-200">Git local</span>
+                <span data-sim-red class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Sin internet</span>
+              </div>
+              <h3 data-sim-titulo class="text-base font-extrabold text-slate-900">Inicializar repositorio local</h3>
+              <p data-sim-desc class="text-xs text-slate-600 leading-relaxed"></p>
+              <p data-sim-flujo class="font-mono text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5"></p>
+            </div>
+            <div class="code-box min-w-0 lg:col-span-3 bg-[#00263A] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-emerald-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-slate-300 mb-2">Salida esperada en PowerShell</p>
+              <pre data-sim-salida class="leading-relaxed whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 14 · TABLA MAESTRA FILTRABLE DE COMANDOS                  -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Tabla maestra filtrable de comandos básicos" data-section="Bloque 3: Comandos básicos paso a paso">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="table" class="w-3.5 h-3.5"></i> Tabla 2 del informe · Referencia</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tabla de comandos básicos de Git local y Git remoto</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Filtra por ámbito para estudiar cada grupo o revisar la tabla completa que servirá de guía para tu PDF.</p>
+        </header>
+        <div class="space-y-3" data-tabla-comandos>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar comandos por ámbito">
+              <button type="button" data-filtro="todos" aria-pressed="true" class="filtro-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">Todos (14)</button>
+              <button type="button" data-filtro="local" aria-pressed="false" class="filtro-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">Git local (5)</button>
+              <button type="button" data-filtro="ramas" aria-pressed="false" class="filtro-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">Ramas y consulta (3)</button>
+              <button type="button" data-filtro="remoto" aria-pressed="false" class="filtro-cmd min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs font-extrabold transition-colors">Git remoto (6)</button>
+            </div>
+            <p data-cmd-contador aria-live="polite" class="text-xs font-semibold text-slate-600">Mostrando 14 de 14 comandos.</p>
+          </div>
+          <div data-tabla-scroll tabindex="0" aria-label="Tabla desplazable de comandos básicos de Git" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-auto max-h-[370px]">
+            <table class="w-full text-xs min-w-[700px]">
+              <thead class="bg-slate-50 sticky top-0">
+                <tr>
+                  <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Comando</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Ámbito</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Descripción</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Ejemplo AromaSur</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr data-cmd-row data-cat="local"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git config</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">Local</span></td><td class="px-3 py-2 text-slate-600">Define nombre, correo y preferencias del usuario.</td><td class="px-3 py-2 font-mono text-slate-700">git config --global user.name "Ana"</td></tr>
+                <tr data-cmd-row data-cat="local"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git init</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">Local</span></td><td class="px-3 py-2 text-slate-600">Crea un nuevo repositorio Git en la carpeta actual.</td><td class="px-3 py-2 font-mono text-slate-700">git init</td></tr>
+                <tr data-cmd-row data-cat="local"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git status</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">Local</span></td><td class="px-3 py-2 text-slate-600">Muestra el estado de los archivos y la rama activa.</td><td class="px-3 py-2 font-mono text-slate-700">git status</td></tr>
+                <tr data-cmd-row data-cat="local"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git add</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">Local</span></td><td class="px-3 py-2 text-slate-600">Prepara archivos modificados o nuevos en el staging.</td><td class="px-3 py-2 font-mono text-slate-700">git add .</td></tr>
+                <tr data-cmd-row data-cat="local"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git commit</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">Local</span></td><td class="px-3 py-2 text-slate-600">Guarda una instantánea del staging en el historial local.</td><td class="px-3 py-2 font-mono text-slate-700">git commit -m "feat: catalogo"</td></tr>
+                <tr data-cmd-row data-cat="ramas"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git log / diff</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold">Local · Consulta</span></td><td class="px-3 py-2 text-slate-600">Consulta commits anteriores o diferencias línea a línea.</td><td class="px-3 py-2 font-mono text-slate-700">git log --oneline</td></tr>
+                <tr data-cmd-row data-cat="ramas"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git branch / switch</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold">Local · Ramas</span></td><td class="px-3 py-2 text-slate-600">Lista, crea o cambia entre ramas locales.</td><td class="px-3 py-2 font-mono text-slate-700">git switch -c feature/pedidos</td></tr>
+                <tr data-cmd-row data-cat="ramas"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-[#00324D]">git merge / restore</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-900 font-bold">Local · Ramas</span></td><td class="px-3 py-2 text-slate-600">Fusiona una rama en otra o descarta cambios locales.</td><td class="px-3 py-2 font-mono text-slate-700">git merge feature/pedidos</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git clone</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Descarga una copia completa de un repositorio remoto.</td><td class="px-3 py-2 font-mono text-slate-700">git clone https://github.com/u/aromasur.git</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git remote add</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Asocia el repositorio local a una URL remota.</td><td class="px-3 py-2 font-mono text-slate-700">git remote add origin &lt;url&gt;</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git remote -v</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Muestra los alias remotos y sus URL configuradas.</td><td class="px-3 py-2 font-mono text-slate-700">git remote -v</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git push</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Envía commits locales confirmados al repositorio remoto.</td><td class="px-3 py-2 font-mono text-slate-700">git push -u origin main</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git fetch</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Trae metadatos y commits remotos sin alterar tus archivos.</td><td class="px-3 py-2 font-mono text-slate-700">git fetch origin</td></tr>
+                <tr data-cmd-row data-cat="remoto"><th scope="row" class="px-3 py-2 text-left font-mono font-bold text-indigo-900">git pull</th><td class="px-3 py-2"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 font-bold">Remoto</span></td><td class="px-3 py-2 text-slate-600">Descarga y fusiona los cambios remotos en tu rama actual.</td><td class="px-3 py-2 font-mono text-slate-700">git pull origin main</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 15 · ERRORES COMUNES AL COMPARAR Y USAR GIT               -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Errores comunes con Git local y remoto" data-section="Bloque 4: Errores comunes y práctica">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-rose-50 border-rose-200 text-rose-800"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i> Errores frecuentes</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">5 confusiones típicas que debes evitar en tu informe y en consola</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Detectar estos malentendidos ahora te ahorra horas de frustración cuando instales Git en la EV04 y empieces a codificar en la AA2.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <article class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-rose-800 flex items-center gap-1.5"><i data-lucide="circle-x" class="w-4 h-4 shrink-0"></i> 1. "Git y GitHub son lo mismo"</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Realidad:</strong> Git es el software local de control de versiones; GitHub es un servicio web que aloja repositorios Git (como GitLab o Bitbucket).</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-rose-800 flex items-center gap-1.5"><i data-lucide="circle-x" class="w-4 h-4 shrink-0"></i> 2. "Hice git commit, ya está en GitHub"</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Realidad:</strong> <code class="font-mono">git commit</code> guarda <strong>solo en tu PC</strong>. Hasta que no ejecutes <code class="font-mono">git push</code>, nada viaja al repositorio remoto.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-rose-800 flex items-center gap-1.5"><i data-lucide="circle-x" class="w-4 h-4 shrink-0"></i> 3. "Olvidar git add antes de commit"</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Realidad:</strong> si editas un archivo y corres <code class="font-mono">git commit</code> directo, Git dirá <em>nothing added to commit</em> porque primero debes pasarlo al staging.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-rose-800 flex items-center gap-1.5"><i data-lucide="circle-x" class="w-4 h-4 shrink-0"></i> 4. "Confundir git fetch con git pull"</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Realidad:</strong> <code class="font-mono">fetch</code> solo actualiza referencias remotas para inspección; <code class="font-mono">pull</code> fusiona esos cambios directamente en tu rama activa.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-rose-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-rose-800 flex items-center gap-1.5"><i data-lucide="circle-x" class="w-4 h-4 shrink-0"></i> 5. "Mezclar comandos en una sola lista sin ámbito"</p>
+            <p class="text-xs text-slate-600 leading-relaxed"><strong>Realidad:</strong> la EV03 pide distinguir claramente qué comandos operan en Git local y cuáles en Git remoto.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm space-y-1.5">
+            <p class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5"><i data-lucide="circle-check" class="w-4 h-4 shrink-0"></i> Regla de oro diaria</p>
+            <p class="text-xs text-emerald-950 leading-relaxed">Antes de empezar: <code class="font-mono">git pull</code>. Mientras trabajas: <code class="font-mono">git status</code> → <code class="font-mono">git add</code> → <code class="font-mono">git commit</code>. Al terminar: <code class="font-mono">git push</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 16 · EJERCICIO GUIADO DE PRÁCTICA                         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Ejercicio práctico: elige entorno y comando" data-section="Bloque 4: Errores comunes y práctica">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 border-amber-200 text-amber-900"><i data-lucide="compass" class="w-3.5 h-3.5"></i> Práctica en aula</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">6 situaciones de AromaSur: ¿local o remoto y qué comando usas?</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Responde mentalmente cada caso con el grupo y luego pulsa <strong>Ver solución</strong> para comprobar tu respuesta.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" data-casos-practica>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">1. Creaste la carpeta <code class="font-mono">aromasur-api</code> en tu PC sin Wi-Fi y quieres empezar a versionarla.</p>
+            <button type="button" data-caso-btn data-caso-num="1" aria-expanded="false" aria-controls="caso-resp-1" aria-label="Ver solución de la situación 1" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-1" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"><strong>Local · <code class="font-mono">git init</code></strong> (crea <code class="font-mono">.git/</code> sin necesitar red).</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">2. Quieres saber qué archivos editaste hoy antes de preparar tu commit.</p>
+            <button type="button" data-caso-btn data-caso-num="2" aria-expanded="false" aria-controls="caso-resp-2" aria-label="Ver solución de la situación 2" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-2" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"><strong>Local · <code class="font-mono">git status</code> y <code class="font-mono">git diff</code></strong>.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">3. Ya hiciste 3 commits en tu PC y ahora quieres respaldarlos en GitHub.</p>
+            <button type="button" data-caso-btn data-caso-num="3" aria-expanded="false" aria-controls="caso-resp-3" aria-label="Ver solución de la situación 3" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-3" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950"><strong>Remoto · <code class="font-mono">git push -u origin main</code></strong> (tras vincular <code class="font-mono">origin</code>).</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">4. Entras a un equipo nuevo del laboratorio y necesitas descargar todo el proyecto desde GitHub.</p>
+            <button type="button" data-caso-btn data-caso-num="4" aria-expanded="false" aria-controls="caso-resp-4" aria-label="Ver solución de la situación 4" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-4" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950"><strong>Remoto · <code class="font-mono">git clone &lt;url&gt;</code></strong>.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">5. Tu compañero subió cambios a <code class="font-mono">main</code> y quieres actualizar tu carpeta local para seguir trabajando.</p>
+            <button type="button" data-caso-btn data-caso-num="5" aria-expanded="false" aria-controls="caso-resp-5" aria-label="Ver solución de la situación 5" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-5" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950"><strong>Remoto · <code class="font-mono">git pull origin main</code></strong> (o <code class="font-mono">git fetch</code> si solo quieres revisar primero).</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5">
+            <p class="text-xs font-bold text-slate-800">6. Vas a probar una nueva pantalla de React sin arriesgar el código estable de <code class="font-mono">main</code>.</p>
+            <button type="button" data-caso-btn data-caso-num="6" aria-expanded="false" aria-controls="caso-resp-6" aria-label="Ver solución de la situación 6" class="self-start min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-xs font-extrabold text-emerald-800 transition-colors">Ver solución</button>
+            <p id="caso-resp-6" data-caso-respuesta class="hidden text-xs p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950"><strong>Local · <code class="font-mono">git switch -c feature/catalogo-ui</code></strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 17 · ESTRUCTURA DEL INFORME TÉCNICO PDF (EV03)            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Estructura del informe técnico PDF" data-section="Bloque 5: Informe y entrega">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Redacción del documento</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Esqueleto sugerido para tu informe PDF de EV03</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Cumple las normas básicas de presentación escrita y cubre cada punto solicitado en el instrumento oficial.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <ol class="lg:col-span-3 space-y-2">
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">1</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Portada formal:</strong> título de la evidencia, código <code class="font-mono">GA7-220501096-AA1-EV03</code>, aprendiz, ficha ADSO, instructor, SENA CADPH Garzón y fecha.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">2</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Introducción (1-2 párrafos):</strong> importancia del versionamiento distribuido y su relación con el componente <em>Integración continua</em>.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">3</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Objetivo general y específicos:</strong> qué comparas e identificas para aplicarlo a tu proyecto formativo.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">4</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Tabla 1 · Diferencias y características:</strong> Git local vs Git remoto (mínimo 8 criterios claros).</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">5</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Tabla 2 · Comandos básicos:</strong> comandos de Git local y remoto con ámbito, descripción y ejemplo.</div></li>
+            <li class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-[#00324D] text-white font-bold text-xs flex items-center justify-center shrink-0">6</span><div class="text-xs text-slate-600"><strong class="text-slate-900">Conclusiones y referencias:</strong> síntesis de cómo ambos entornos se complementan + fuentes oficiales (Git Docs, componente SENA).</div></li>
+          </ol>
+          <div class="lg:col-span-2 space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
+              <h3 class="flex items-center gap-2 text-sm font-extrabold text-slate-900"><i data-lucide="book-open" class="w-4 h-4 text-sena"></i>Ejemplo de objetivo bien redactado</h3>
+              <p class="text-xs text-slate-600 leading-relaxed italic">"Identificar las características, diferencias operativas y comandos fundamentales del sistema de control de versiones Git en sus entornos local y remoto, tomando como referencia el componente formativo Integración continua para aplicarlos al control de cambios del proyecto AromaSur Café."</p>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 text-xs text-emerald-950 space-y-1.5">
+              <p class="font-extrabold">Resumen de lo aprendido en EV03</p>
+              <p>Ya distingues las 4 zonas de Git, sabes cuándo una operación ocurre sin red en tu PC y cuándo sincroniza con GitHub, y conoces los 14 comandos esenciales que usarás durante toda la Guía 07.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 18 · CHECKLIST Y ENTREGA EN ZAJUNA                        -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Checklist y entrega en Zajuna" data-section="Bloque 5: Informe y entrega">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> Entrega en Zajuna</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Verifica tu informe antes de subir el PDF</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Lista de comprobación alineada con el instrumento <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">IE-GA7-220501096-AA1-EV03</code>.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <ol class="space-y-2">
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">1</span><span class="text-sm text-slate-700">Portada completa, introducción contextualizada y objetivo claro.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">2</span><span class="text-sm text-slate-700">Tabla de diferencias y características entre Git local y Git remoto bien estructurada y legible.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">3</span><span class="text-sm text-slate-700">Tabla de comandos básicos diferenciando local y remoto, con descripción y ejemplo real.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">4</span><span class="text-sm text-slate-700">Redacción propia (sin copiar y pegar párrafos literales) y referencias bibliográficas.</span></li>
+            <li class="flex items-start gap-3 p-2.5 rounded-xl bg-white border border-slate-200"><span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center shrink-0">5</span><span class="text-sm text-slate-700">Exportado a <strong>PDF</strong> (no <code class="font-mono text-xs">.docx</code>) sin tablas cortadas entre páginas.</span></li>
+          </ol>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="cloud-upload" class="w-5 h-5 text-sena"></i>Envío oficial</h3>
+              <div class="text-sm text-slate-600 leading-relaxed space-y-1.5">
+                <p>Nombre sugerido: <code class="font-mono text-[0.85em] px-1 py-0.5 rounded bg-slate-100 text-slate-800">GA7-220501096-AA1-EV03_Nombre_Apellido.pdf</code></p>
+                <p>Espacio en Zajuna: <em>Identifica herramientas de versionamiento. GA7-220501096-AA1-EV03.</em></p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="rocket" class="w-5 h-5 text-sena"></i>Reto opcional</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Agrega en tu informe un diagrama propio del flujo de trabajo en 4 zonas (Working → Staging → Local → Remoto) mostrando un ejemplo con dos aprendices del mismo equipo.</p>
+            </div>
+            <a href="proyeccion-evidencia-04.html" class="print-surface flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#00324D] hover:bg-[#00263A] text-white transition-colors">
+              <span>
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Siguiente sesión</span>
+                <span class="block text-sm font-bold">AA1-EV04 · Instalación y configuración de Git y GitHub paso a paso</span>
+              </span>
+              <i data-lucide="arrow-right" class="w-5 h-5 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div data-presenter="bottom"></div>
+  <!-- ?v= obliga a descargar el catálogo y el motor vigentes en lugar de la copia en caché -->
+  <script src="../../assets/js/catalogo.js?v=2026.12.01.1"></script>
+  <script src="../../assets/js/presenter.js?v=2026.12.01.1"></script>
+  <script>
+    // 1. Simulador interactivo de las 4 zonas de Git (diapositiva 13)
+    (function () {
+      const raiz = document.querySelector('[data-simulador-git]');
+      if (!raiz) return;
+
+      const COMANDOS = {
+        init: {
+          ambito: 'Git local',
+          estiloAmbito: 'bg-blue-50 text-blue-800 border-blue-200',
+          red: 'Sin internet',
+          zonas: ['local'],
+          titulo: 'git init · Inicializar repositorio local',
+          desc: 'Crea la carpeta oculta .git/ dentro del proyecto AromaSur para empezar a registrar su historial de versiones en tu equipo.',
+          flujo: 'Crea Zona 3 (Repositorio Local .git)',
+          salida: 'PS C:\\proyectos\\aromasur> git init\nInitialized empty Git repository in C:/proyectos/aromasur/.git/'
+        },
+        status: {
+          ambito: 'Git local',
+          estiloAmbito: 'bg-blue-50 text-blue-800 border-blue-200',
+          red: 'Sin internet',
+          zonas: ['working', 'staging'],
+          titulo: 'git status · Inspeccionar estado actual',
+          desc: 'Compara tu Working Directory contra el Staging y el último commit para decirte qué archivos están sin rastrear, modificados o listos.',
+          flujo: 'Consulta Zona 1 (Working) y Zona 2 (Staging)',
+          salida: 'PS C:\\proyectos\\aromasur> git status\nOn branch main\nChanges not staged for commit:\n  modified:   src/modelo/producto.js'
+        },
+        add: {
+          ambito: 'Git local',
+          estiloAmbito: 'bg-blue-50 text-blue-800 border-blue-200',
+          red: 'Sin internet',
+          zonas: ['working', 'staging'],
+          titulo: 'git add . · Preparar cambios en Staging',
+          desc: 'Copia los archivos nuevos o modificados desde tu directorio de trabajo hacia el área de preparación para el siguiente commit.',
+          flujo: 'Zona 1 (Working) → Zona 2 (Staging)',
+          salida: 'PS C:\\proyectos\\aromasur> git add .\nPS C:\\proyectos\\aromasur> git status -s\nM  src/modelo/producto.js'
+        },
+        commit: {
+          ambito: 'Git local',
+          estiloAmbito: 'bg-blue-50 text-blue-800 border-blue-200',
+          red: 'Sin internet',
+          zonas: ['staging', 'local'],
+          titulo: 'git commit -m "..." · Sellar fotografía en historial local',
+          desc: 'Guarda de forma permanente todo lo que estaba en Staging como una nueva versión (commit) dentro de .git/. Todavía no está en GitHub.',
+          flujo: 'Zona 2 (Staging) → Zona 3 (Repositorio Local)',
+          salida: 'PS C:\\proyectos\\aromasur> git commit -m "feat: valida precio en COP"\n[main 7b2e91a] feat: valida precio en COP\n 1 file changed, 12 insertions(+), 2 deletions(-)'
+        },
+        remote: {
+          ambito: 'Git remoto',
+          estiloAmbito: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          red: 'Configura vínculo remoto',
+          zonas: ['local', 'remote'],
+          titulo: 'git remote add origin <url> · Vincular con GitHub',
+          desc: 'Registra la dirección del repositorio remoto en tu configuración local bajo el alias origin para poder enviar y traer cambios.',
+          flujo: 'Enlaza Zona 3 (Local) ↔ Zona 4 (GitHub)',
+          salida: 'PS C:\\proyectos\\aromasur> git remote add origin https://github.com/usuario/aromasur.git\nPS C:\\proyectos\\aromasur> git remote -v\norigin  https://github.com/usuario/aromasur.git (fetch)\norigin  https://github.com/usuario/aromasur.git (push)'
+        },
+        push: {
+          ambito: 'Git remoto',
+          estiloAmbito: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          red: 'Requiere internet + auth',
+          zonas: ['local', 'remote'],
+          titulo: 'git push -u origin main · Publicar commits al remoto',
+          desc: 'Envía los commits guardados en tu repositorio local hacia la rama main en GitHub para respaldar y compartir con el equipo.',
+          flujo: 'Zona 3 (Repositorio Local) → Zona 4 (GitHub)',
+          salida: 'PS C:\\proyectos\\aromasur> git push -u origin main\nEnumerating objects: 5, done.\nTo https://github.com/usuario/aromasur.git\n * [new branch]      main -> main\nbranch \'main\' set up to track \'origin/main\'.'
+        },
+        fetch: {
+          ambito: 'Git remoto',
+          estiloAmbito: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          red: 'Requiere internet',
+          zonas: ['remote', 'local'],
+          titulo: 'git fetch origin · Consultar novedades sin modificar tu trabajo',
+          desc: 'Descarga los commits nuevos del servidor a tus referencias remotas locales (origin/main), dejando intacto tu directorio de trabajo.',
+          flujo: 'Zona 4 (GitHub) → Zona 3 (Referencias locales)',
+          salida: 'PS C:\\proyectos\\aromasur> git fetch origin\nremote: Enumerating objects: 4, done.\n   7b2e91a..c91d440  main       -> origin/main'
+        },
+        pull: {
+          ambito: 'Git remoto',
+          estiloAmbito: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          red: 'Requiere internet',
+          zonas: ['remote', 'local', 'working'],
+          titulo: 'git pull origin main · Descargar y fusionar cambios del equipo',
+          desc: 'Ejecuta fetch + merge en un solo paso: descarga los nuevos commits de GitHub y actualiza los archivos de tu carpeta local.',
+          flujo: 'Zona 4 (GitHub) → Zona 3 (Local) → Zona 1 (Working)',
+          salida: 'PS C:\\proyectos\\aromasur> git pull origin main\nUpdating 7b2e91a..c91d440\nFast-forward\n src/rutas/pedidos.routes.js | 18 ++++++++++++++++++\n 1 file changed, 18 insertions(+)'
+        },
+        clone: {
+          ambito: 'Git remoto',
+          estiloAmbito: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+          red: 'Requiere internet',
+          zonas: ['remote', 'local', 'working'],
+          titulo: 'git clone <url> · Copiar un proyecto completo desde la nube',
+          desc: 'Descarga todo el repositorio remoto (archivos, historial completo y alias origin) creando una copia lista para trabajar en tu PC.',
+          flujo: 'Zona 4 (GitHub) → Zona 3 (Local) + Zona 1 (Working)',
+          salida: 'PS C:\\proyectos> git clone https://github.com/usuario/aromasur.git\nCloning into \'aromasur\'...\nReceiving objects: 100% (24/24), done.'
+        }
+      };
+
+      const botones = [...raiz.querySelectorAll('[data-sim-cmd]')];
+      const zonasEl = [...raiz.querySelectorAll('[data-sim-zona]')];
+      const ambitoEl = raiz.querySelector('[data-sim-ambito]');
+      const redEl = raiz.querySelector('[data-sim-red]');
+      const tituloEl = raiz.querySelector('[data-sim-titulo]');
+      const descEl = raiz.querySelector('[data-sim-desc]');
+      const flujoEl = raiz.querySelector('[data-sim-flujo]');
+      const salidaEl = raiz.querySelector('[data-sim-salida]');
+
+      function activar(clave) {
+        const info = COMANDOS[clave];
+        if (!info) return;
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.simCmd === clave)));
+        zonasEl.forEach((z) => {
+          const activa = info.zonas.includes(z.dataset.simZona);
+          z.setAttribute('data-activa', String(activa));
+          const badge = z.querySelector('[data-sim-badge]');
+          if (badge) badge.classList.toggle('hidden', !activa);
+        });
+        ambitoEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase border ${info.estiloAmbito}`;
+        ambitoEl.textContent = info.ambito;
+        redEl.textContent = info.red;
+        tituloEl.textContent = info.titulo;
+        descEl.textContent = info.desc;
+        flujoEl.textContent = info.flujo;
+        salidaEl.textContent = info.salida;
+      }
+
+      botones.forEach((b) => b.addEventListener('click', () => activar(b.dataset.simCmd)));
+      activar('init');
+    })();
+
+    // 2. Filtro de tabla maestra de comandos (diapositiva 14)
+    (function () {
+      const cont = document.querySelector('[data-tabla-comandos]');
+      if (!cont) return;
+      const botones = [...cont.querySelectorAll('[data-filtro]')];
+      const filas = [...cont.querySelectorAll('[data-cmd-row]')];
+      const contador = cont.querySelector('[data-cmd-contador]');
+
+      function filtrar(cat) {
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === cat)));
+        let visibles = 0;
+        filas.forEach((f) => {
+          const mostrar = cat === 'todos' || f.dataset.cat === cat;
+          f.classList.toggle('hidden', !mostrar);
+          if (mostrar) visibles += 1;
+        });
+        if (contador) contador.textContent = `Mostrando ${visibles} de ${filas.length} comandos.`;
+      }
+
+      botones.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
+    })();
+
+    // 3. Revelador de respuestas del ejercicio práctico (diapositiva 16)
+    (function () {
+      const raiz = document.querySelector('[data-casos-practica]');
+      if (!raiz) return;
+      raiz.querySelectorAll('[data-caso-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const resp = btn.parentElement.querySelector('[data-caso-respuesta]');
+          if (!resp) return;
+          const visible = !resp.classList.contains('hidden');
+          const num = btn.dataset.casoNum || '';
+          resp.classList.toggle('hidden', visible);
+          btn.setAttribute('aria-expanded', String(!visible));
+          btn.textContent = visible ? 'Ver solución' : 'Ocultar solución';
+          if (num) btn.setAttribute('aria-label', `${visible ? 'Ver' : 'Ocultar'} solución de la situación ${num}`);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="../../assets/js/tailwind.config.js?v=2026.12.01.1"></script>
+  <script src="../../assets/js/tailwind.config.js?v=2026.12.01.2"></script>
   <script src="https://unpkg.com/lucide@1.60.0/dist/umd/lucide.min.js"></script>
-  <link rel="stylesheet" href="../../assets/css/base.css?v=2026.12.01.1">
-  <link rel="stylesheet" href="../../assets/css/presenter.css?v=2026.12.01.1">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=2026.12.01.2">
+  <link rel="stylesheet" href="../../assets/css/presenter.css?v=2026.12.01.2">
   <style>
     pre, code { font-variant-ligatures: none; }
     .wizard-step-btn[aria-selected="true"] { background: #00324D; color: #ffffff; border-color: #00324D; }
@@ -25,6 +25,8 @@
       .wizard-step-btn[aria-selected="true"] { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
       .code-box p { color: #0f172a !important; }
       .code-box pre { background: #ffffff !important; border-color: #cbd5e1 !important; }
+      .print-surface { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .print-surface * { color: #0f172a !important; background: transparent !important; }
     }
   </style>
 </head>
@@ -823,6 +825,13 @@ Thumbs.db</code></pre>
               <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="rocket" class="w-5 h-5 text-sena"></i>Reto opcional</h3>
               <p class="text-sm text-slate-600 leading-relaxed">Configura también tu llave SSH Ed25519, agrega el archivo <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">.gitignore</code> de AromaSur a <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">prueba-aromasur</code>, haz un segundo commit y adjunta la captura de <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">ssh -T git@github.com</code> en tu documento.</p>
             </div>
+            <a href="proyeccion-evidencia-05.html" class="print-surface flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#00324D] hover:bg-[#00263A] text-white transition-colors">
+              <span>
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Siguiente sesión</span>
+                <span class="block text-sm font-bold">AA1-EV05 · Git en acción y guía de video MP4 (Programa-Git)</span>
+              </span>
+              <i data-lucide="arrow-right" class="w-5 h-5 shrink-0"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -831,8 +840,8 @@ Thumbs.db</code></pre>
   </main>
   <div data-presenter="bottom"></div>
   <!-- ?v= obliga a descargar el catálogo y el motor vigentes en lugar de la copia en caché -->
-  <script src="../../assets/js/catalogo.js?v=2026.12.01.1"></script>
-  <script src="../../assets/js/presenter.js?v=2026.12.01.1"></script>
+  <script src="../../assets/js/catalogo.js?v=2026.12.01.2"></script>
+  <script src="../../assets/js/presenter.js?v=2026.12.01.2"></script>
   <script>
     // 1. Selector interactivo de pantallas del asistente de Git en Windows (diapositiva 5)
     (function () {

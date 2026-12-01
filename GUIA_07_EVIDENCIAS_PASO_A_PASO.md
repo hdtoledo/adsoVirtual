@@ -106,14 +106,17 @@ Material de formación: *Aplicación del paradigma orientado a objetos en el len
 - **Entrega:** documento instalación, extensión libre, formato PDF. Espacio en Zajuna: *Instalación y configuración de herramienta de versionamiento (local/web). GA7-220501096-AA1-EV04.*
 
 ### 5. `GA7-220501096-AA1-EV05` · Herramientas de versionamiento (GIT) instalada y configurada
-Video MP4 en el que se ejecuta y se explica este ejercicio:
-1. Crear el repositorio público `Programa-Git`.
-2. Agregarlo como remoto (`git remote add github url`) y listarlo con `git remote -v`.
-3. Subir los cambios con `git push` y verificar el historial en la plataforma.
-4. Crear `kotlin.txt` con el nombre y el correo del aprendiz.
-5. Ejecutar `git add .`, `git commit -m "Añadido datos."` y `git push`.
-
-El video empieza con una presentación del aprendiz y de los ejercicios.
+- **Diapositivas:** [guias/guia-07/proyeccion-evidencia-05.html](guias/guia-07/proyeccion-evidencia-05.html) (17 slides paso a paso: alertas sobre las 3 erratas del PDF oficial, ejercicio completo `Programa-Git`, generador interactivo de guion hablado y comandos para PowerShell o Git Bash, guía de grabación MP4 con OBS Studio / Clipchamp, diagnóstico de 6 errores frecuentes y checklist interactivo).
+- **Descripción oficial:**
+  > *"Tomando como referencia el componente formativo Integración continua, conectar el equipo local con el repositorio remoto por medio de Git, usando los comandos vistos anteriormente. Se debe realizar el ejercicio en las herramientas de versionamiento instaladas y grabar un video ejecutando cada uno de los puntos solicitados en el ejercicio propuesto. Debe ir explicando cada uno de los requerimientos. El video debe tener una presentación con su nombre y los ejercicios a realizar."*
+- **Criterio:** selecciona y configura herramientas de versionamiento para el control de cambios en el código. **Instrumento:** `IE-GA7-220501096-AA1-EV05`.
+- **Paso a paso:**
+  1. Preparar el repositorio local `Programa-Git` con `git init`, un archivo inicial `README.md` y el primer commit en la rama principal (`main` o `master` según `git branch`).
+  2. **Paso 1:** crear en GitHub o GitLab el repositorio **público** y vacío `Programa-Git`, vincularlo como remoto con `git remote add github <url>` y listar remotos con `git remote -v`.
+  3. **Paso 2:** subir los cambios locales con `git push -u github main` (o `master` si esa es tu rama local) y comprobar el historial de versiones en la plataforma web.
+  4. **Paso 3:** crear el archivo `kotlin.txt` con nombre y correo electrónico (`Set-Content -Path kotlin.txt -Value "Nombre", "Correo" -Encoding UTF8` en PowerShell, o `cat > kotlin.txt` + `Ctrl+D` en Git Bash), ejecutar `git add .`, `git commit -m "Añadido datos."` y `git push github main` (nota: el PDF oficial trae dos erratas en ese último comando — `origin` en lugar de `github` y un punto final en `master.` — que deben evitarse).
+  5. Grabar el video en formato **MP4** (OBS Studio o Microsoft Clipchamp) iniciando con presentación personal (nombre, ficha y ejercicios a realizar) y explicando en voz alta cada comando y su verificación en GitHub.
+- **Entrega:** video, formato **MP4**. Espacio en Zajuna: *Herramientas de versionamiento (GIT) instalada y configurada. GA7-220501096-AA1-EV05.*
 
 ---
 

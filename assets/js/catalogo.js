@@ -963,23 +963,29 @@ window.ADSO_CATALOGO = {
       title: "Herramientas de versionamiento (GIT) instalada y configurada",
       format: "Video MP4",
       instrument: "IE-GA7-220501096-AA1-EV05",
-      summary: "Video en el que se conecta el repositorio local con un repositorio remoto llamado Programa-Git y se ejecutan los comandos básicos de Git explicando cada paso.",
+      summary: "Video demostrativo en formato MP4 con presentación inicial, conectando el repositorio local con el repositorio público Programa-Git en GitHub/GitLab y ejecutando paso a paso los comandos básicos de Git local y remoto (git remote add github, git remote -v, git push, creación de kotlin.txt con nombre y correo, git add ., git commit -m \"Añadido datos.\" y verificación del historial).",
       steps: [
-        "Crear el repositorio público Programa-Git en GitHub, GitLab u otra plataforma.",
-        "Agregarlo como remoto del repositorio local y listar los remotos (git remote -v).",
-        "Subir los cambios con git push y comprobar el historial en la plataforma.",
-        "Crear kotlin.txt con nombre y correo, hacer git add, git commit -m \"Añadido datos.\" y git push.",
-        "Grabar el video con presentación inicial, explicando cada requerimiento."
+        "Preparar el repositorio local Programa-Git con git init, un README.md y un commit inicial en la rama principal (main o master).",
+        "Crear en GitHub o GitLab el repositorio público Programa-Git (vacío), añadirlo como remoto con git remote add github <url> y comprobar con git remote -v.",
+        "Subir el commit inicial con git push -u github main (o master según git branch) y mostrar en la plataforma web el historial de versiones.",
+        "Crear el archivo kotlin.txt con tu nombre y correo electrónico (Set-Content -Encoding UTF8 en PowerShell o cat > kotlin.txt en Git Bash), ejecutar git add ., git commit -m \"Añadido datos.\" y git push github main.",
+        "Grabar y revisar el video en formato MP4 (OBS Studio o Clipchamp) con presentación inicial y explicación verbal clara de cada requerimiento."
       ],
       criteria: "Selecciona y configura herramientas de versionamiento para el control de cambios en el código.",
       checklist: [
-        "Video MP4 con presentación del aprendiz y de los ejercicios.",
-        "Repositorio Programa-Git conectado y con historial visible.",
-        "Ejecución explicada de cada comando solicitado.",
-        "Entrega formal en el espacio de la evidencia en Zajuna LMS."
+        "Video MP4 con presentación inicial del aprendiz (nombre, ficha) y los ejercicios a realizar.",
+        "Repositorio público Programa-Git creado, vinculado con git remote add github y listado con git remote -v.",
+        "Primer git push verificado mostrando el historial de versiones en la plataforma web.",
+        "Archivo kotlin.txt con nombre y correo, git add ., git commit -m \"Añadido datos.\" y git push final visibles en el historial.",
+        "Audio claro explicando cada requerimiento y entrega en el espacio oficial de Zajuna LMS."
       ],
       activityId: "AA1",
-      session: null
+      session: {
+        file: "proyeccion-evidencia-05.html",
+        slides: 17,
+        title: "AA1-EV05: Git en acción y guía de video MP4",
+        blurb: "Ejecución paso a paso del ejercicio Programa-Git (alertando las 3 erratas del PDF oficial), generador interactivo de guion hablado y comandos para PowerShell o Git Bash, guía para grabar en MP4 con OBS/Clipchamp, diagnóstico de 6 errores en vivo y checklist interactivo de cierre de AA1."
+      }
     },
     {
       id: "ev-ga7-06",

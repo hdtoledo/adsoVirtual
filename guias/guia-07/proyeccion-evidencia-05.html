@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<!-- Sesión GA7-220501096-AA1-EV05: Herramientas de versionamiento (GIT) instalada y configurada (Video MP4), caso Programa-Git / AromaSur -->
+<html lang="es" class="h-full bg-slate-50 antialiased">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AA1-EV05: Git en acción y guía de video MP4 · ADSO Virtual · SENA CADPH Garzón</title>
+  <meta name="description" content="Sesión paso a paso GA7-220501096-AA1-EV05: conectar Git local con Programa-Git en GitHub, crear kotlin.txt, grabar el video MP4 con OBS o Clipchamp y entregar.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="../../assets/logo_green.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="../../assets/js/tailwind.config.js?v=2026.12.01.2"></script>
+  <script src="https://unpkg.com/lucide@1.60.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=2026.12.01.2">
+  <link rel="stylesheet" href="../../assets/css/presenter.css?v=2026.12.01.2">
+  <style>
+    pre, code { font-variant-ligatures: none; }
+    .shell-tab[aria-selected="true"] { background: #00324D; color: #ffffff; border-color: #00324D; }
+    @media print {
+      .shell-tab[aria-selected="true"] { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .code-box p { color: #0f172a !important; }
+      .code-box pre { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+      .print-surface { background: #f8fafc !important; color: #0f172a !important; border: 1.5px solid #00324D !important; }
+      .print-surface * { color: #0f172a !important; background: transparent !important; }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#39A900] selection:text-white" data-evidencia="ev-ga7-05">
+  <div data-presenter="top"></div>
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 1 · PORTADA Y OBJETIVOS DE LA SESIÓN                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content active min-h-[580px]" data-title="Portada y objetivos de la sesión" data-section="Bloque 1: Contexto y requisitos">
+      <div class="my-auto w-full space-y-5">
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm text-center relative overflow-hidden flex flex-col items-center">
+          <div class="absolute -top-32 -right-32 w-72 h-72 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-orange-50 rounded-full blur-3xl pointer-events-none"></div>
+          <span class="relative inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-6"><span class="w-2 h-2 rounded-full bg-[#39A900]"></span> Guía de Aprendizaje 07 • AA1 • Cierre práctico en video</span>
+          <h1 class="relative text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-4xl leading-tight mb-4">Herramientas de versionamiento (<span class="text-sena">Git</span>) instalada y configurada</h1>
+          <p class="relative text-sm sm:text-base font-mono font-bold text-slate-500 mb-8">Evidencia oficial: <span class="text-slate-800">GA7-220501096-AA1-EV05</span> · Evidencia de producto</p>
+          <div class="relative grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Objetivo</p><p class="text-sm font-semibold text-slate-800 mt-1">Conectar tu repositorio local con el repositorio público <code class="font-mono text-xs">Programa-Git</code> y ejecutar en vivo los comandos básicos explicando cada paso.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Entregable</p><p class="text-sm font-semibold text-slate-800 mt-1">Video explicativo en formato <strong>MP4</strong> con presentación inicial y demostración en consola + GitHub.</p></div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100"><p class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Referencia</p><p class="text-sm font-semibold text-slate-800 mt-1">Componente formativo <em>Integración continua</em> · Entorno instalado en EV04.</p></div>
+          </div>
+          <div class="relative mt-6 flex flex-wrap justify-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200">Repositorio obligatorio: Programa-Git (público)</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Archivo obligatorio: kotlin.txt</span>
+          </div>
+          <button type="button" onclick="presenter.nextSlide()" class="relative mt-8 inline-flex items-center gap-2 bg-[#2D8200] hover:bg-[#236600] text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-colors">Iniciar guía paso a paso <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 2 · QUÉ PIDE LA EVIDENCIA OFICIAL                         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Qué pide la evidencia oficial" data-section="Bloque 1: Contexto y requisitos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i> Requisitos oficiales</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Demostrar en video que Git local y remoto funcionan juntos</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed"><em>"Tomando como referencia el componente formativo Integración continua, conectar el equipo local con el repositorio remoto por medio de Git, usando los comandos vistos anteriormente."</em></p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+            <table class="w-full text-sm min-w-[420px]">
+              <thead class="bg-slate-50">
+                <tr>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Parte del ejercicio</th>
+                  <th scope="col" class="px-3 py-2 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué debes ejecutar y explicar en el video</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Presentación inicial</th><td class="px-3 py-2 text-slate-600 align-top">Tu nombre completo, ficha ADSO, código de evidencia y los 3 pasos a realizar.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Paso 1</th><td class="px-3 py-2 text-slate-600 align-top">Crear el repo público <code class="font-mono text-xs">Programa-Git</code> en GitHub/GitLab, añadirlo como remoto (<code class="font-mono text-xs">git remote add github</code>) y listar con <code class="font-mono text-xs">git remote -v</code>.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Paso 2</th><td class="px-3 py-2 text-slate-600 align-top">Subir los cambios locales al remoto (<code class="font-mono text-xs">git push</code>) y mostrar en la web el historial de versiones.</td></tr>
+                <tr><th scope="row" class="px-3 py-2 text-left font-bold text-slate-900 align-top">Paso 3</th><td class="px-3 py-2 text-slate-600 align-top">Crear <code class="font-mono text-xs">kotlin.txt</code> con tu nombre y correo, ejecutar <code class="font-mono text-xs">git add .</code>, <code class="font-mono text-xs">git commit -m "Añadido datos."</code> y <code class="font-mono text-xs">git push</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="badge-check" class="w-5 h-5 text-emerald-700"></i>Criterio de evaluación</h3>
+              <p class="text-sm font-semibold text-slate-800">"Selecciona y configura herramientas de versionamiento para el control de cambios en el código."</p>
+              <p class="text-sm text-slate-600 mt-2">No basta con teclear en silencio: la guía exige <strong>ir explicando en voz alta</strong> qué hace cada comando y comprobar el resultado en la plataforma web.</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="package-check" class="w-5 h-5 text-emerald-700"></i>Lineamientos de entrega</h3>
+              <ul class="space-y-1.5 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span>Producto a entregar: <strong>video</strong> · Extensión: <strong>MP4</strong>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span>Instrumento: <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">IE-GA7-220501096-AA1-EV05</code>.</span></li>
+                <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span>Espacio en Zajuna: <em>Herramientas de versionamiento (GIT) instalada y configurada. GA7-220501096-AA1-EV05.</em></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 3 · CIERRE DE AA1 Y REQUISITOS PREVIOS                    -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Cierre de AA1 y requisitos previos" data-section="Bloque 1: Contexto y requisitos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Hilo conductor · AA1 (40 h)</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Con EV05 cierras toda la Actividad AA1 y pasas a codificar</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Todo lo que planeaste en EV01, estudiaste en EV03 e instalaste en EV04 se demuestra funcionando hoy en video.</p>
+        </header>
+        <ol class="grid grid-cols-1 md:grid-cols-5 gap-2">
+          <li class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV01</p><p class="text-sm font-extrabold mt-1 text-slate-900">Plan de trabajo</p><p class="text-xs mt-1 text-slate-600">Selección de Git y GitHub.</p></li>
+          <li class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV02</p><p class="text-sm font-extrabold mt-1 text-slate-900">Estándares JS</p><p class="text-xs mt-1 text-slate-600">Reglas de estilo AromaSur.</p></li>
+          <li class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV03</p><p class="text-sm font-extrabold mt-1 text-slate-900">Local vs remoto</p><p class="text-xs mt-1 text-slate-600">Tablas y comandos básicos.</p></li>
+          <li class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm"><p class="font-mono text-xs font-extrabold text-slate-500">AA1-EV04</p><p class="text-sm font-extrabold mt-1 text-slate-900">Instalación</p><p class="text-xs mt-1 text-slate-600">Git + GitHub configurados.</p></li>
+          <li class="print-surface relative p-4 rounded-2xl bg-[#00324D] text-white shadow-sm"><p class="font-mono text-xs font-extrabold text-emerald-300">AA1-EV05</p><p class="text-sm font-extrabold mt-1">Video MP4</p><p class="text-xs mt-1 text-slate-200">Demostración en vivo.</p><span class="absolute top-2 right-2 text-[9px] font-extrabold uppercase bg-[#2D8200] px-1.5 py-0.5 rounded">Hoy</span></li>
+        </ol>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">Comprueba estos 4 requisitos previos antes de darle a "Grabar"</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-700">
+            <div class="flex items-start gap-2"><i data-lucide="terminal" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span><code class="font-mono bg-slate-100 px-1 rounded">git --version</code> responde en PowerShell o Git Bash.</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span><code class="font-mono bg-slate-100 px-1 rounded">git config --list</code> muestra tu <code class="font-mono">user.name</code> y <code class="font-mono">user.email</code>.</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="cloud" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span>Sesión iniciada en GitHub web y autenticación GCM o SSH activa (EV04).</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="mic" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span>Micrófono probado y grabador listo (OBS Studio o Clipchamp en MP4).</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 4 · 3 ERRATAS DEL PDF OFICIAL QUE DEBES CONOCER           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="3 trampas del PDF oficial que debes evitar" data-section="Bloque 1: Contexto y requisitos">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-amber-50 border-amber-200 text-amber-900"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i> Lectura crítica de la guía</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">3 detalles del texto guía que hacen fallar el comando si los copias a ciegas</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">El PDF oficial de la Guía 07 (página 6) trae tres pequeñas incoherencias tipográficas y de entorno. Conocerlas antes de grabar evita bloqueos frente a la cámara.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm space-y-2.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Alerta 1 · Alias del remoto</span>
+            <h3 class="text-base font-extrabold text-slate-900"><code class="font-mono">github</code> vs <code class="font-mono">origin</code></h3>
+            <p class="text-xs text-slate-600 leading-relaxed">En el Paso 1 la guía crea el remoto llamado <code class="font-mono font-bold">github</code> (<code class="font-mono">git remote add github url</code>), pero en el Paso 3 escribe <code class="font-mono text-rose-700">git push origin ...</code></p>
+            <p class="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">Solución: usa siempre el mismo alias que registraste en Paso 1: <code class="font-mono">git push github main</code>.</p>
+          </article>
+          <article class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm space-y-2.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Alerta 2 · Rama y punto final</span>
+            <h3 class="text-base font-extrabold text-slate-900"><code class="font-mono">main</code> vs <code class="font-mono">master.</code></h3>
+            <p class="text-xs text-slate-600 leading-relaxed">El PDF escribe <code class="font-mono text-rose-700">master.</code> (con punto al final, que provoca error) y asume rama <code class="font-mono">master</code>, pero en EV04 configuramos <code class="font-mono font-bold">main</code>.</p>
+            <p class="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">Solución: consulta tu rama con <code class="font-mono">git branch</code> y haz push sin punto final: <code class="font-mono">git push -u github main</code>.</p>
+          </article>
+          <article class="p-5 rounded-2xl bg-white border-2 border-amber-200 shadow-sm space-y-2.5">
+            <span class="inline-block font-mono text-[11px] font-extrabold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Alerta 3 · Consola Windows</span>
+            <h3 class="text-base font-extrabold text-slate-900"><code class="font-mono">cat &gt; kotlin.txt</code> en PowerShell</h3>
+            <p class="text-xs text-slate-600 leading-relaxed"><code class="font-mono">cat &gt; kotlin.txt</code> funciona en <strong>Git Bash</strong> (cerrando con <code class="font-mono">Ctrl + D</code>), pero en <strong>PowerShell</strong> falla porque <code class="font-mono">cat</code> espera leer un archivo existente.</p>
+            <p class="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">Solución PowerShell: usa <code class="font-mono">Set-Content -Path kotlin.txt -Value "Nombre", "correo" -Encoding UTF8</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 5 · PASO 0: PREPARAR REPOSITORIO LOCAL CON COMMIT INICIAL -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 0: preparar repositorio local con commit inicial" data-section="Bloque 2: Preparación y Paso 1">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-blue-50 border-blue-200 text-blue-800"><i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i> Preparación local · Paso 0</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Tu repositorio local debe tener al menos un commit antes del Paso 2</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Git no crea una rama real hasta que guardas el primer commit. Si intentas hacer <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">git push</code> desde una carpeta recién inicializada y vacía, fallará.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] text-slate-300"><i data-lucide="terminal" class="w-3.5 h-3.5 text-[#39A900]"></i>PowerShell · Crear y confirmar proyecto local</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos de preparación local"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>mkdir $HOME\proyectos\Programa-Git
+cd $HOME\proyectos\Programa-Git
+git init
+Set-Content -Path README.md -Value "# Programa-Git · Evidencia GA7-AA1-EV05" -Encoding UTF8
+git status
+git add .
+git commit -m "chore: inicializa repositorio local Programa-Git"
+git branch</code></pre>
+          </div>
+          <div class="min-w-0 space-y-3">
+            <div class="code-box bg-[#001B29] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Salida esperada</p>
+              <pre class="leading-relaxed"><code>Initialized empty Git repository in C:/Users/.../Programa-Git/.git/
+[main (root-commit) 4e8a1c3] chore: inicializa repositorio local Programa-Git
+ 1 file changed, 1 insertion(+)
+* main</code></pre>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-start gap-2.5">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i>
+              <p><strong>Qué explicar en el video:</strong> "Primero inicializo mi repositorio local con <code class="font-mono">git init</code>, creo un <code class="font-mono">README.md</code> y realizo un commit inicial para que exista la rama <code class="font-mono">main</code> lista para sincronizar."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 6 · PASO 1A: CREAR REPO PÚBLICO PROGRAMA-GIT EN GITHUB    -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 1A: crear repositorio público Programa-Git" data-section="Bloque 2: Preparación y Paso 1">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="cloud" class="w-3.5 h-3.5"></i> Paso 1 · Requerimiento 1 de 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Crea el repositorio público llamado exactamente <code class="font-mono text-indigo-800">Programa-Git</code></h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Abre tu navegador en <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">https://github.com/new</code> (o botón <strong>+ → New repository</strong>) y muéstralo mientras grabas.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+            <h3 class="text-base font-extrabold text-slate-900">Campos exactos en GitHub</h3>
+            <ul class="space-y-2 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span><strong>Repository name:</strong> <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded font-bold text-slate-900">Programa-Git</code> (respeta las mayúsculas y el guion medio tal como pide la guía).</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span><strong>Description:</strong> <em>Evidencia GA7-220501096-AA1-EV05 - Conexión Git local y remoto</em>.</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i><span><strong>Visibility:</strong> marca <strong>Public</strong> (la guía exige explícitamente repositorio público).</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="triangle-alert" class="w-4 h-4 text-amber-600 mt-0.5 shrink-0"></i><span><strong>Initialize:</strong> deja <strong>DESMARCADOS</strong> README, <code class="font-mono text-xs">.gitignore</code> y license para que quede vacío.</span></li>
+            </ul>
+          </div>
+          <div class="min-w-0 space-y-3">
+            <div class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-2">
+              <h3 class="text-sm font-extrabold text-indigo-900">Copiar la URL HTTPS</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">Tras pulsar <strong>Create repository</strong>, asegúrate de que el selector esté en <strong>HTTPS</strong> y pulsa el icono de copiar junto a:</p>
+              <p class="font-mono text-xs font-bold text-[#00324D] bg-slate-100 px-3 py-2 rounded-xl break-all">https://github.com/tu-usuario/Programa-Git.git</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-start gap-2">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-700 mt-0.5 shrink-0"></i>
+              <p><strong>Por qué debe ser público y vacío:</strong> público permite que el instructor verifique tu historial sin pedir invitaciones; vacío permite subir tu commit inicial sin conflictos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 7 · PASO 1B: AGREGAR REMOTO GITHUB Y LISTAR CON -V        -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 1B: agregar remoto github y listar con -v" data-section="Bloque 2: Preparación y Paso 1">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Paso 1 · Requerimientos 2 y 3 de 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Añade el remoto <code class="font-mono text-indigo-800">github</code> y verifica con <code class="font-mono text-indigo-800">git remote -v</code></h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Vuelve a PowerShell (dentro de la carpeta <code class="font-mono text-xs bg-slate-100 px-1 rounded">Programa-Git</code>) y conecta tu repositorio local con la URL HTTPS que acabas de copiar.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Vincular y comprobar</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos del Paso 1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git remote add github https://github.com/tu-usuario/Programa-Git.git
+git remote -v</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-mono mb-1.5">Qué hace cada parte</p>
+              <p class="text-xs text-slate-200 leading-relaxed"><code class="font-mono text-emerald-300">github</code> es el nombre corto (alias) del servidor remoto y <code class="font-mono text-emerald-300">-v</code> (verbose) muestra tanto la dirección de descarga (<em>fetch</em>) como la de subida (<em>push</em>).</p>
+            </div>
+          </div>
+          <div class="min-w-0 space-y-3">
+            <div class="code-box bg-[#001B29] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Salida esperada</p>
+              <pre class="leading-relaxed"><code>github  https://github.com/tu-usuario/Programa-Git.git (fetch)
+github  https://github.com/tu-usuario/Programa-Git.git (push)</code></pre>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 flex items-start gap-2.5">
+              <i data-lucide="mic" class="w-4 h-4 text-emerald-700 mt-0.5 shrink-0"></i>
+              <p><strong>Qué explicar en el video:</strong> "Con <code class="font-mono">git remote add github</code> vinculo mi repositorio local con <code class="font-mono">Programa-Git</code> en la nube, y con <code class="font-mono">git remote -v</code> confirmo que las URLs de fetch y push quedaron registradas."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 8 · PASO 2: SUBIR CAMBIOS Y COMPROBAR HISTORIAL           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 2: subir cambios y mostrar historial en GitHub" data-section="Bloque 3: Pasos 2 y 3 del ejercicio">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Paso 2 · Primera publicación</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sube tu commit local a GitHub y verifica el historial de versiones</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Ahora enviamos el commit inicial desde tu disco duro hacia GitHub usando el alias <code class="font-mono text-xs bg-slate-100 px-1 rounded">github</code> y tu rama actual (<code class="font-mono text-xs bg-slate-100 px-1 rounded">main</code>).</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell · Enviar rama main al remoto github</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comando git push del Paso 2"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git push -u github main</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-mono mb-1.5">Salida esperada</p>
+              <pre class="p-3 rounded-xl bg-[#001B29] border border-white/10 text-[12px] text-slate-200 overflow-x-auto"><code>Enumerating objects: 3, done.
+To https://github.com/tu-usuario/Programa-Git.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'github/main'.</code></pre>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900"><i data-lucide="history" class="w-5 h-5 text-emerald-700"></i>Comprobación obligatoria en el navegador</h3>
+              <ol class="space-y-1.5 text-sm text-slate-600">
+                <li>1. Cambia a la pestaña de GitHub y pulsa <strong>F5</strong> (recargar).</li>
+                <li>2. Muestra que ya aparece tu archivo <code class="font-mono text-xs">README.md</code>.</li>
+                <li>3. Haz clic en el botón <strong>1 Commit</strong> (icono de reloj) para abrir el <strong>historial de versiones</strong> y señala el autor, la hora y el hash del commit.</li>
+              </ol>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+              <strong>Nota sobre la rama:</strong> si al correr <code class="font-mono">git branch</code> tu rama salió como <code class="font-mono">master</code>, ejecuta <code class="font-mono">git push -u github master</code> (sin punto al final).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 9 · PASO 3A: CREAR KOTLIN.TXT CON NOMBRE Y CORREO         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 3A: crear kotlin.txt con nombre y correo" data-section="Bloque 3: Pasos 2 y 3 del ejercicio">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Paso 3 · Requerimiento 1 de 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Crea el archivo <code class="font-mono text-emerald-800">kotlin.txt</code> con tu nombre y tu correo</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Elige el comando según la terminal que estés usando en tu video (<strong>PowerShell</strong> o <strong>Git Bash</strong>) y comprueba su contenido antes de agregarlo a Git.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-emerald-400/50 shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-emerald-300">Opción A · PowerShell (Recomendada en Windows)</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comando PowerShell para crear kotlin.txt"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>Set-Content -Path kotlin.txt -Value "Nombre: Laura Gomez", "Correo: laura.gomez@ejemplo.com" -Encoding UTF8
+Get-Content kotlin.txt
+git status</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-xs text-slate-200"><strong>Por qué:</strong> <code class="font-mono text-emerald-300">-Encoding UTF8</code> preserva tildes y ñ correctamente en Windows PowerShell 5.1 y 7+.</p>
+            </div>
+          </div>
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-sky-300">Opción B · Git Bash (como muestra la guía)</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comando Git Bash para crear kotlin.txt"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-sky-200"><code>printf "Nombre: Laura Gomez\nCorreo: laura.gomez@ejemplo.com\n" &gt; kotlin.txt
+cat kotlin.txt
+git status</code></pre>
+            <div class="px-4 pb-4">
+              <p class="text-xs text-slate-200"><strong>Alternativa de la guía:</strong> también puedes escribir <code class="font-mono text-sky-300">cat &gt; kotlin.txt</code>, teclear tu nombre y correo y cerrar con <code class="font-mono text-sky-300">Ctrl + D</code>. En <code class="font-mono text-sky-300">git status</code> verás <code class="font-mono text-rose-300">kotlin.txt</code> en rojo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 10 · PASO 3B: ADD, COMMIT "AÑADIDO DATOS." Y PUSH         -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Paso 3B: add, commit y push final a GitHub" data-section="Bloque 3: Pasos 2 y 3 del ejercicio">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="circle-check" class="w-3.5 h-3.5"></i> Paso 3 · Requerimientos 2, 3 y 4 de 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Prepara, confirma con <code class="font-mono text-emerald-800">"Añadido datos."</code> y publica en GitHub</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Completa el ciclo completo de las 4 zonas de Git (EV03) y comprueba en el navegador que el nuevo archivo y el segundo commit quedaron públicos.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="code-box min-w-0 bg-[#00263A] rounded-2xl border border-[#00324D] shadow-sm overflow-hidden">
+            <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+              <span class="font-mono text-[11px] text-slate-300">PowerShell / Git Bash · Secuencia final</span>
+              <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar secuencia final del Paso 3"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+            </div>
+            <pre class="p-4 overflow-x-auto text-[12px] leading-relaxed text-emerald-200"><code>git add .
+git status
+git commit -m "Añadido datos."
+git push github main
+git log --oneline</code></pre>
+          </div>
+          <div class="min-w-0 space-y-3">
+            <div class="code-box bg-[#001B29] rounded-2xl border border-[#00324D] p-4 font-mono text-xs text-slate-200 overflow-x-auto">
+              <p class="text-[10px] uppercase tracking-wider text-emerald-300 mb-2">Salida esperada</p>
+              <pre class="leading-relaxed"><code>[main 8c2f019] Añadido datos.
+ 1 file changed, 2 insertions(+)
+ create mode 100644 kotlin.txt
+To https://github.com/tu-usuario/Programa-Git.git
+   4e8a1c3..8c2f019  main -&gt; main
+8c2f019 (HEAD -&gt; main, github/main) Añadido datos.
+4e8a1c3 chore: inicializa repositorio local Programa-Git</code></pre>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 text-xs text-slate-700 space-y-1">
+              <p class="font-extrabold text-slate-900">Verificación final en cámara (GitHub web):</p>
+              <p>Recarga <code class="font-mono">Programa-Git</code>, abre <code class="font-mono">kotlin.txt</code> para mostrar tu nombre y correo, y entra a <strong>Commits</strong> para enseñar ambos commits en el historial.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 11 · GENERADOR INTERACTIVO DE GUION Y COMANDOS            -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Generador interactivo de guion y comandos" data-section="Bloque 4: Guion y grabación de video">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Estudio de ensayo interactivo</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Prepara tus comandos exactos y tu guion de presentación</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Completa tus datos reales (se procesan solo en tu navegador) para generar los comandos sin erratas y la introducción hablada de tu video.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-4" data-estudio-ev05>
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="ev5-nombre" class="block text-xs font-extrabold text-slate-700 mb-1">Tu nombre</label>
+                <input id="ev5-nombre" type="text" value="Laura Gomez" autocomplete="name" class="w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+              </div>
+              <div>
+                <label for="ev5-ficha" class="block text-xs font-extrabold text-slate-700 mb-1">Ficha ADSO</label>
+                <input id="ev5-ficha" type="text" value="2834901" inputmode="numeric" spellcheck="false" class="w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+              </div>
+            </div>
+            <div>
+              <label for="ev5-correo" class="block text-xs font-extrabold text-slate-700 mb-1">Tu correo electrónico</label>
+              <input id="ev5-correo" type="email" value="laura.gomez@ejemplo.com" autocomplete="email" spellcheck="false" class="w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+            </div>
+            <div>
+              <label for="ev5-usuario" class="block text-xs font-extrabold text-slate-700 mb-1">Usuario de GitHub (sin @)</label>
+              <input id="ev5-usuario" type="text" value="lauragomez-dev" autocomplete="username" spellcheck="false" class="w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono text-slate-900 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div role="tablist" aria-label="Terminal a usar" class="flex gap-1">
+                <button type="button" role="tab" id="tab-ps" aria-controls="ev5-panel-cmds" aria-selected="true" tabindex="0" data-shell="powershell" class="shell-tab flex-1 min-h-[44px] sm:min-h-0 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-[11px] font-extrabold transition-colors">PowerShell</button>
+                <button type="button" role="tab" id="tab-bash" aria-controls="ev5-panel-cmds" aria-selected="false" tabindex="-1" data-shell="bash" class="shell-tab flex-1 min-h-[44px] sm:min-h-0 px-2 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-[11px] font-extrabold transition-colors">Git Bash</button>
+              </div>
+              <div>
+                <label for="ev5-rama" class="sr-only">Nombre de rama principal</label>
+                <select id="ev5-rama" class="w-full min-h-[44px] sm:min-h-0 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-mono font-bold text-slate-800 focus:border-[#2D8200] focus-visible:ring-2 focus-visible:ring-[#39A900]/40">
+                  <option value="main" selected>Rama: main</option>
+                  <option value="master">Rama: master</option>
+                </select>
+              </div>
+            </div>
+            <p id="ev5-aviso" aria-live="polite" class="hidden text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"></p>
+          </div>
+          <div class="lg:col-span-3 space-y-3 min-w-0">
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-3.5 text-xs text-emerald-950 space-y-1">
+              <p class="font-extrabold flex items-center gap-1.5"><i data-lucide="mic" class="w-3.5 h-3.5 text-emerald-700"></i> Presentación inicial sugerida (lee al iniciar el video)</p>
+              <p id="ev5-guion" class="italic leading-relaxed"></p>
+            </div>
+            <div id="ev5-panel-cmds" role="tabpanel" aria-labelledby="tab-ps" class="code-box bg-[#00263A] rounded-2xl border border-[#00324D] overflow-hidden">
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10">
+                <span id="ev5-shell-label" class="font-mono text-[11px] text-emerald-300">Comandos listos para grabar (PowerShell)</span>
+                <button type="button" class="copy-btn inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border border-white/10 text-slate-300 hover:text-white text-xs transition-colors" aria-label="Copiar comandos personalizados de EV05"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar</button>
+              </div>
+              <pre class="p-3.5 overflow-x-auto text-[11.5px] leading-relaxed text-slate-100"><code id="ev5-out-cmds"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 12 · GUION CRONOMETRADO DE 4 MINUTOS                      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Guion cronometrado de 4 minutos para el video" data-section="Bloque 4: Guion y grabación de video">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-indigo-50 border-indigo-200 text-indigo-800"><i data-lucide="video" class="w-3.5 h-3.5"></i> Estructura del video</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Qué mostrar y explicar en cada minuto de tu grabación</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Un video claro y bien explicado dura entre <strong>3 y 5 minutos</strong>. Sigue esta escaleta para no olvidar ningún requerimiento.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-sm min-w-[680px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Tramo</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">En pantalla</th>
+                <th scope="col" class="px-3 py-2.5 text-left text-[11px] uppercase tracking-wider text-slate-500">Qué explicas con tu voz</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] whitespace-nowrap">0:00 – 0:30</th><td class="px-3 py-2 text-xs text-slate-700">Portada rápida o terminal limpia</td><td class="px-3 py-2 text-xs text-slate-600">Tu nombre, ficha ADSO, evidencia <code class="font-mono">GA7-220501096-AA1-EV05</code> y resumen de los 3 pasos.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] whitespace-nowrap">0:30 – 1:45</th><td class="px-3 py-2 text-xs text-slate-700">GitHub web + PowerShell</td><td class="px-3 py-2 text-xs text-slate-600">Creación del repo público <code class="font-mono">Programa-Git</code>, <code class="font-mono">git remote add github</code> y comprobación con <code class="font-mono">git remote -v</code>.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] whitespace-nowrap">1:45 – 2:30</th><td class="px-3 py-2 text-xs text-slate-700">PowerShell → GitHub Commits</td><td class="px-3 py-2 text-xs text-slate-600">Ejecución de <code class="font-mono">git push -u github main</code> y demostración en la web del primer commit en el historial.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] whitespace-nowrap">2:30 – 3:45</th><td class="px-3 py-2 text-xs text-slate-700">PowerShell → GitHub <code class="font-mono">kotlin.txt</code></td><td class="px-3 py-2 text-xs text-slate-600">Creación de <code class="font-mono">kotlin.txt</code> con nombre y correo, <code class="font-mono">git add .</code>, <code class="font-mono">git commit -m "Añadido datos."</code> y <code class="font-mono">git push</code>.</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-xs font-bold text-[#00324D] whitespace-nowrap">3:45 – 4:10</th><td class="px-3 py-2 text-xs text-slate-700">GitHub web (<code class="font-mono">kotlin.txt</code> + historial)</td><td class="px-3 py-2 text-xs text-slate-600">Muestras el archivo abierto y los 2 commits en línea; agradeces y cierras la grabación.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 13 · CÓMO GRABAR EN MP4 EN WINDOWS (OBS / CLIPCHAMP)      -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Cómo grabar en MP4 gratis (OBS Studio o Clipchamp)" data-section="Bloque 4: Guion y grabación de video">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-sky-50 border-sky-200 text-sky-800"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> Herramientas de grabación</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Graba directo a MP4 sin marcas de agua en Windows 10/11</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">No uses grabadores online con marcas de agua o límites de 2 minutos. Estas dos opciones son gratuitas y exportan en <strong>MP4</strong> limpio.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <article class="bg-white rounded-2xl border-2 border-emerald-300 p-5 shadow-sm space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Opción 1 · Recomendada</span>
+            <h3 class="text-base font-extrabold text-slate-900">OBS Studio (<code class="font-mono text-xs">obsproject.com</code>)</h3>
+            <ol class="space-y-1.5 text-xs text-slate-600">
+              <li>1. En <strong>Ajustes → Salida → Grabación</strong> cambia <em>Formato de grabación</em> a <strong>MPEG-4 (.mp4)</strong> (o graba en MKV y usa <em>Archivo → Convertir grabaciones</em> a MP4).</li>
+              <li>2. En <strong>Video</strong> deja resolución de salida <code class="font-mono">1280x720</code> (720p) o <code class="font-mono">1920x1080</code> a <strong>30 fps</strong> para archivos livianos.</li>
+              <li>3. En <strong>Fuentes (+)</strong> agrega <strong>Captura de pantalla</strong> y verifica que la barra verde de <strong>Mic/Aux</strong> se mueva al hablar.</li>
+              <li>4. Pulsa <strong>Iniciar grabación</strong> y al terminar <strong>Detener grabación</strong> (guarda en <em>Videos</em>).</li>
+            </ol>
+          </article>
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase text-sky-800 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">Opción 2 · Ya viene en Windows 11</span>
+            <h3 class="text-base font-extrabold text-slate-900">Microsoft Clipchamp (sin instalar nada)</h3>
+            <ol class="space-y-1.5 text-xs text-slate-600">
+              <li>1. Abre el menú Inicio, busca <strong>Clipchamp</strong> y crea un nuevo video.</li>
+              <li>2. En el panel izquierdo entra a <strong>Grabar y crear → Pantalla</strong> (o <em>Pantalla y cámara</em>).</li>
+              <li>3. Selecciona tu pantalla completa y tu micrófono; haz clic en el botón rojo para grabar.</li>
+              <li>4. Al terminar pulsa <strong>Exportar → 720p</strong> (o 1080p) para descargar el archivo <strong>.mp4</strong> final.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 14 · CALIDAD DE AUDIO, PANTALLA Y PESO DEL VIDEO          -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Buenas prácticas de audio, pantalla y peso MP4" data-section="Bloque 4: Guion y grabación de video">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-sky-50 border-sky-200 text-sky-800"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Producción limpia</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">5 detalles que marcan la diferencia en la calificación</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Un comando bien ejecutado no se puede evaluar si la letra es diminuta o el micrófono no se escucha.</p>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-slate-900">1. Agranda la fuente de la terminal</h3>
+            <p class="text-xs text-slate-600">En Windows Terminal o PowerShell usa <code class="font-mono bg-slate-100 px-1 rounded">Ctrl + Rueda del ratón</code> (o <code class="font-mono">Ctrl + +</code>) para que cada comando sea 100 % legible.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-slate-900">2. Prueba 10 segundos de audio</h3>
+            <p class="text-xs text-slate-600">Graba una prueba corta y reprodúcela antes del video definitivo. Evita grabar 5 minutos con el micrófono silenciado.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-slate-900">3. Ventanas lado a lado</h3>
+            <p class="text-xs text-slate-600">Usa <code class="font-mono bg-slate-100 px-1 rounded">Win + ←</code> (PowerShell) y <code class="font-mono bg-slate-100 px-1 rounded">Win + →</code> (GitHub) para mostrar consola y navegador sin saltos bruscos.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-slate-900">4. Protege tu privacidad</h3>
+            <p class="text-xs text-slate-600">Cierra notificaciones, chats personales y pestañas con contraseñas o tokens antes de iniciar la grabación.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-slate-900">5. Vigila el peso del MP4</h3>
+            <p class="text-xs text-slate-600">En 720p a 30 fps un video de 4 minutos pesa ~20–40 MB y sube sin problemas a Zajuna. Si excede el límite, re-exporta en 720p.</p>
+          </article>
+          <article class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm space-y-1.5">
+            <h3 class="text-sm font-extrabold text-emerald-900">Consejo pro: ensaya una vez</h3>
+            <p class="text-xs text-emerald-950">Haz una corrida rápida en una carpeta temporal antes de grabar la definitiva; si sale bien, borra el repo de ensayo o usa un nombre limpio y graba tranquilo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 15 · 6 ERRORES FRECUENTES EN VIVO Y SU SOLUCIÓN           -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Errores frecuentes durante la práctica y su solución" data-section="Bloque 5: Errores, checklist y cierre">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-rose-50 border-rose-200 text-rose-800"><i data-lucide="triangle-alert" class="w-3.5 h-3.5"></i> Diagnóstico rápido</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">6 errores comunes al ejecutar EV05 (y cómo resolverlos)</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Si alguno ocurre durante el ensayo o en vivo, identifica la causa en segundos.</p>
+        </header>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-xs min-w-[700px]">
+            <thead class="bg-slate-50">
+              <tr>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-rose-700">Error en consola / GitHub</th>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-slate-500">Por qué ocurrió</th>
+                <th scope="col" class="px-3 py-2 text-left text-[10px] uppercase tracking-wider text-emerald-800">Solución exacta</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">src refspec master does not match any</th><td class="px-3 py-2 text-slate-600">Tu rama se llama <code class="font-mono">main</code>, copiaste el punto de <code class="font-mono">master.</code> o falta el commit inicial.</td><td class="px-3 py-2 font-mono text-slate-700">git branch; git push -u github main</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">'origin' does not appear to be a git repository</th><td class="px-3 py-2 text-slate-600">Registraste el remoto como <code class="font-mono">github</code> en el Paso 1, pero corriste <code class="font-mono">push origin</code>.</td><td class="px-3 py-2 font-mono text-slate-700">git push github main</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">remote github already exists</th><td class="px-3 py-2 text-slate-600">Ya habías corrido <code class="font-mono">git remote add github</code> en un intento anterior.</td><td class="px-3 py-2 font-mono text-slate-700">git remote set-url github &lt;url&gt;</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">cat : No se encuentra el parámetro...</th><td class="px-3 py-2 text-slate-600">Ejecutaste <code class="font-mono">cat &gt; kotlin.txt</code> dentro de PowerShell en vez de Git Bash.</td><td class="px-3 py-2 font-mono text-slate-700">Set-Content -Path kotlin.txt -Value ... -Encoding UTF8</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">nothing to commit, working tree clean</th><td class="px-3 py-2 text-slate-600">Creaste <code class="font-mono">kotlin.txt</code> en otra carpeta distinta a la del repositorio.</td><td class="px-3 py-2 font-mono text-slate-700">Get-Location; Get-ChildItem</td></tr>
+              <tr><th scope="row" class="px-3 py-2 text-left font-mono text-rose-800">El instructor ve error 404 en GitHub</th><td class="px-3 py-2 text-slate-600">Dejaste <code class="font-mono">Programa-Git</code> como <strong>Private</strong> en vez de <strong>Public</strong>.</td><td class="px-3 py-2 text-slate-700">Settings → Danger Zone → Change visibility → Public.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 16 · CHECKLIST INTERACTIVO PRE-ENTREGA                    -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Checklist interactivo antes de subir tu MP4" data-section="Bloque 5: Errores, checklist y cierre">
+      <div class="my-auto w-full space-y-4">
+        <header class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="list-checks" class="w-3.5 h-3.5"></i> Verificación de calidad</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Marca cada requisito comprobado en tu video MP4</h2>
+          <p class="text-sm text-slate-600 max-w-4xl">Revisa tu grabación completa antes de cargarla a Zajuna (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">IE-GA7-220501096-AA1-EV05</code>).</p>
+        </header>
+        <div class="space-y-3" data-checklist-ev05>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <p class="text-xs font-extrabold text-slate-700">Progreso de verificación del entregable</p>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                <div data-chk-barra class="h-full bg-[#39A900] transition-[width] duration-200 motion-reduce:transition-none" style="width: 0%"></div>
+              </div>
+            </div>
+            <p data-chk-contador aria-live="polite" class="font-mono text-sm font-extrabold text-[#00324D] whitespace-nowrap">0 / 8 listos</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>1. Presentación inicial:</strong> digo mi nombre completo, ficha ADSO y los ejercicios a realizar.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>2. Repositorio público:</strong> creé <code class="font-mono">Programa-Git</code> con visibilidad <em>Public</em>.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>3. Remoto conectado:</strong> ejecuté <code class="font-mono">git remote add github</code> y <code class="font-mono">git remote -v</code>.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>4. Primer push e historial:</strong> subí los cambios y mostré los commits en GitHub web.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>5. Archivo <code class="font-mono">kotlin.txt</code>:</strong> contiene mi nombre y mi correo electrónico legibles.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>6. Segundo commit y push:</strong> ejecuté <code class="font-mono">git add .</code>, <code class="font-mono">git commit -m "Añadido datos."</code> y <code class="font-mono">git push</code>.</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>7. Explicación verbal clara:</strong> audio nítido explicando cada paso (no solo música o silencio).</span></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer hover:border-emerald-300 transition-colors"><input type="checkbox" data-chk-item class="mt-0.5 w-5 h-5 accent-[#39A900] shrink-0"><span class="text-xs text-slate-700"><strong>8. Formato MP4 limpio:</strong> archivo <code class="font-mono">.mp4</code> reproduce sin fallos y no expone contraseñas ni tokens.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DIAPOSITIVA 17 · ENTREGA EN ZAJUNA, RESUMEN AA1 Y PUENTE A AA2        -->
+    <!-- ===================================================================== -->
+    <section class="slide-content hidden min-h-[580px]" data-title="Entrega en Zajuna y cierre de AA1" data-section="Bloque 5: Errores, checklist y cierre">
+      <div class="my-auto w-full space-y-5">
+        <header class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider bg-emerald-50 border-emerald-200 text-emerald-800"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> Cierre de Actividad AA1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Entrega tu MP4 y prepárate para programar en la AA2</h2>
+          <p class="text-sm sm:text-base text-slate-600 max-w-4xl leading-relaxed">Con esta evidencia completas las <strong>5 evidencias de la AA1 (40 horas)</strong>: plan de trabajo, estándares JavaScript, teoría Git, instalación y demostración real.</p>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="cloud-upload" class="w-5 h-5 text-emerald-700"></i>Envío oficial en Zajuna</h3>
+              <div class="text-sm text-slate-600 leading-relaxed space-y-1.5">
+                <p>Nombre sugerido: <code class="font-mono text-[0.85em] px-1 py-0.5 rounded bg-slate-100 text-slate-800">GA7-220501096-AA1-EV05_Nombre_Apellido.mp4</code></p>
+                <p>Formato exigido: <strong>MP4</strong>.</p>
+                <p>Espacio: <em>Herramientas de versionamiento (GIT) instalada y configurada. GA7-220501096-AA1-EV05.</em></p>
+              </div>
+            </div>
+            <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-5 text-xs text-emerald-950 space-y-1.5">
+              <p class="text-sm font-extrabold">Resumen de lo aprendido en EV05</p>
+              <p>Conectaste un repositorio local real con un repositorio público en GitHub (<code class="font-mono">Programa-Git</code>), resolviste las diferencias entre alias/ramas/consolas de Windows, publicaste commits verificables en el historial web y sustentaste el flujo completo en video.</p>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="flex items-center gap-2 text-base font-extrabold text-slate-900 mb-2"><i data-lucide="rocket" class="w-5 h-5 text-emerald-700"></i>Reto opcional (nivel pro)</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Después de cumplir los 3 pasos oficiales, crea una rama <code class="font-mono text-xs bg-slate-100 px-1 rounded">feature/perfil</code> con <code class="font-mono text-xs bg-slate-100 px-1 rounded">git switch -c</code>, añade tu ficha ADSO al final de <code class="font-mono text-xs bg-slate-100 px-1 rounded">kotlin.txt</code>, haz merge a <code class="font-mono text-xs bg-slate-100 px-1 rounded">main</code> y muestra <code class="font-mono text-xs bg-slate-100 px-1 rounded">git log --oneline --graph</code>.</p>
+            </div>
+            <div class="print-surface p-5 rounded-2xl bg-[#00324D] text-white space-y-1.5">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Lo que viene · Actividad AA2 (96 h)</p>
+              <p class="text-sm font-extrabold">Codificación de módulos del software en Node.js + Express + SQL</p>
+              <p class="text-xs text-slate-200 leading-relaxed">A partir de <code class="font-mono">GA7-220501096-AA2-EV01</code> cada entrega incluirá tu código CRUD versionado en Git + el archivo con el enlace de tu repositorio remoto.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div data-presenter="bottom"></div>
+  <!-- ?v= obliga a descargar el catálogo y el motor vigentes en lugar de la copia en caché -->
+  <script src="../../assets/js/catalogo.js?v=2026.12.01.2"></script>
+  <script src="../../assets/js/presenter.js?v=2026.12.01.2"></script>
+  <script>
+    // 1. Generador interactivo de guion hablado y comandos exactos (diapositiva 11)
+    (function () {
+      const raiz = document.querySelector('[data-estudio-ev05]');
+      if (!raiz) return;
+
+      const nombreEl = document.getElementById('ev5-nombre');
+      const fichaEl = document.getElementById('ev5-ficha');
+      const correoEl = document.getElementById('ev5-correo');
+      const usuarioEl = document.getElementById('ev5-usuario');
+      const ramaEl = document.getElementById('ev5-rama');
+      const avisoEl = document.getElementById('ev5-aviso');
+      const guionEl = document.getElementById('ev5-guion');
+      const labelEl = document.getElementById('ev5-shell-label');
+      const panelEl = document.getElementById('ev5-panel-cmds');
+      const outEl = document.getElementById('ev5-out-cmds');
+      const tabs = [...raiz.querySelectorAll('[data-shell]')];
+
+      let shellActual = 'powershell';
+      const REGEX_INSEGURO = /[\u0000-\u001F\u007F"'`´‘’“”$\\;&|<>(){}%[\]]/g;
+
+      function sanearTexto(valor, fallback) {
+        const bruto = String(valor || '');
+        const limpio = bruto.replace(REGEX_INSEGURO, '').replace(/\s+/g, ' ').trim();
+        return { valor: limpio || fallback, filtrado: bruto.trim() !== limpio };
+      }
+
+      function sanearFicha(valor) {
+        const bruto = String(valor || '');
+        const limpio = bruto.replace(/[^0-9]/g, '').slice(0, 12);
+        return { valor: limpio || '0000000', filtrado: bruto.trim() !== limpio };
+      }
+
+      function sanearUsuario(valor) {
+        const bruto = String(valor || '');
+        const limpio = bruto.replace(/[^a-zA-Z0-9-]/g, '').replace(/^-+|-+$/g, '').slice(0, 39);
+        return { valor: limpio || 'tu-usuario', filtrado: bruto.trim() !== limpio };
+      }
+
+      function render() {
+        const n = sanearTexto(nombreEl.value, 'Tu Nombre Apellido');
+        const f = sanearFicha(fichaEl.value);
+        const c = sanearTexto(correoEl.value, 'tu.correo@ejemplo.com');
+        const u = sanearUsuario(usuarioEl.value);
+        const rama = ramaEl.value === 'master' ? 'master' : 'main';
+        const url = `https://github.com/${u.valor}/Programa-Git.git`;
+
+        if (n.filtrado || f.filtrado || c.filtrado || u.filtrado) {
+          avisoEl.textContent = 'Se omitieron caracteres especiales no seguros para evitar errores al pegar en consola.';
+          avisoEl.classList.remove('hidden');
+        } else {
+          avisoEl.textContent = '';
+          avisoEl.classList.add('hidden');
+        }
+
+        guionEl.textContent = `"Hola, mi nombre es ${n.valor}, aprendiz del tecnólogo en Análisis y Desarrollo de Software, ficha ${f.valor}. En este video presentaré la evidencia GA7-220501096-AA1-EV05, conectando mi repositorio local con el repositorio público Programa-Git en GitHub, subiendo los cambios iniciales, creando el archivo kotlin.txt con mi nombre y correo y confirmando el commit 'Añadido datos.' en el historial remoto."`;
+
+        if (shellActual === 'powershell') {
+          labelEl.textContent = `Comandos listos para grabar (PowerShell · rama ${rama})`;
+          outEl.textContent = [
+            '# Paso 0 · Preparar repositorio local con commit inicial',
+            'mkdir $HOME\\proyectos\\Programa-Git',
+            'cd $HOME\\proyectos\\Programa-Git',
+            `git init -b ${rama}`,
+            'Set-Content -Path README.md -Value "# Programa-Git · GA7-AA1-EV05" -Encoding UTF8',
+            'git add .',
+            'git commit -m "chore: inicializa repositorio local"',
+            '',
+            '# Paso 1 · Conectar remoto público Programa-Git y listar',
+            `git remote add github ${url}`,
+            'git remote -v',
+            '',
+            '# Paso 2 · Subir cambios iniciales y verificar historial en GitHub',
+            `git push -u github ${rama}`,
+            '',
+            '# Paso 3 · Crear kotlin.txt, confirmar y subir',
+            `Set-Content -Path kotlin.txt -Value "Nombre: ${n.valor}", "Correo: ${c.valor}" -Encoding UTF8`,
+            'Get-Content kotlin.txt',
+            'git add .',
+            'git commit -m "Añadido datos."',
+            `git push github ${rama}`
+          ].join('\n');
+        } else {
+          labelEl.textContent = `Comandos listos para grabar (Git Bash · rama ${rama})`;
+          outEl.textContent = [
+            '# Paso 0 · Preparar repositorio local con commit inicial',
+            'mkdir -p ~/proyectos/Programa-Git && cd ~/proyectos/Programa-Git',
+            `git init -b ${rama}`,
+            'echo "# Programa-Git · GA7-AA1-EV05" > README.md',
+            'git add . && git commit -m "chore: inicializa repositorio local"',
+            '',
+            '# Paso 1 · Conectar remoto público Programa-Git y listar',
+            `git remote add github ${url}`,
+            'git remote -v',
+            '',
+            '# Paso 2 · Subir cambios iniciales y verificar historial en GitHub',
+            `git push -u github ${rama}`,
+            '',
+            '# Paso 3 · Crear kotlin.txt (o usa cat > kotlin.txt + Ctrl+D), confirmar y subir',
+            `printf "Nombre: ${n.valor}\\nCorreo: ${c.valor}\\n" > kotlin.txt`,
+            'cat kotlin.txt',
+            'git add .',
+            'git commit -m "Añadido datos."',
+            `git push github ${rama}`
+          ].join('\n');
+        }
+      }
+
+      function activarTab(tab, enfocar) {
+        shellActual = tab.dataset.shell === 'bash' ? 'bash' : 'powershell';
+        tabs.forEach((t) => {
+          const activa = t === tab;
+          t.setAttribute('aria-selected', String(activa));
+          t.setAttribute('tabindex', activa ? '0' : '-1');
+        });
+        if (panelEl) panelEl.setAttribute('aria-labelledby', tab.id);
+        if (enfocar) tab.focus();
+        render();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activarTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            e.stopPropagation();
+            activarTab(tabs[nextIdx], true);
+          }
+        });
+      });
+
+      [nombreEl, fichaEl, correoEl, usuarioEl].forEach((el) => el.addEventListener('input', render));
+      ramaEl.addEventListener('change', render);
+      render();
+    })();
+
+    // 2. Checklist interactivo con contador en vivo (diapositiva 16)
+    (function () {
+      const raiz = document.querySelector('[data-checklist-ev05]');
+      if (!raiz) return;
+      const items = [...raiz.querySelectorAll('[data-chk-item]')];
+      const barra = raiz.querySelector('[data-chk-barra]');
+      const contador = raiz.querySelector('[data-chk-contador]');
+
+      function actualizar() {
+        const marcados = items.filter((i) => i.checked).length;
+        const pct = Math.round((marcados / items.length) * 100);
+        barra.style.width = `${pct}%`;
+        contador.textContent = marcados === items.length
+          ? `${marcados} / ${items.length} · Listo para subir`
+          : `${marcados} / ${items.length} listos`;
+      }
+
+      items.forEach((i) => i.addEventListener('change', actualizar));
+      actualizar();
+    })();
+  </script>
+</body>
+</html>

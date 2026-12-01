@@ -62,6 +62,7 @@ repoVirtual/
     │   ├── proyeccion-evidencia-02.html  # AA1-EV02: estándares de codificación en JavaScript (21 diapositivas)
     │   ├── proyeccion-evidencia-03.html  # AA1-EV03: Git local vs. Git remoto y comandos básicos (18 diapositivas)
     │   ├── proyeccion-evidencia-04.html  # AA1-EV04: instalación y configuración de Git y GitHub (20 diapositivas)
+    │   ├── proyeccion-evidencia-05.html  # AA1-EV05: Git en acción y guía de video MP4 Programa-Git (17 diapositivas)
     │   └── demos/
     │       └── aa1-ev02-estandares/  # Demo Node.js ejecutable (AromaSur) y .editorconfig que explica la EV02
     ├── _plantilla/
